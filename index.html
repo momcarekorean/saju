@@ -7632,7 +7632,7 @@ function aidView(st){
     const rg=curRg(), sel=$("aidDong");
     if(!rg){ sel.innerHTML='<option value="">먼저 시·군·구를 골라 주세요</option>'; sel.disabled=true; return; }
     sel.disabled=false;
-    sel.innerHTML='<option value="">선택 안 함(고르지 않아도 돼요)</option>'+rg.dongs.map(d=>'<option value="'+aidEsc(d)+'">'+aidEsc(d)+'</option>').join("");
+    sel.innerHTML='<option value="">선택 안 함</option>'+rg.dongs.map(d=>'<option value="'+aidEsc(d)+'">'+aidEsc(d)+'</option>').join("");
   }
   function state(){ const rg=curRg(); return {birth:$("aidBirth").value, order:$("aidOrder").value, region:aidRgRegion(rg,$("aidReg").value), entry:$("aidEntry").value, rg:rg}; }
   function render(){
@@ -8955,7 +8955,7 @@ function wkApplyShop(j){
   return changed;
 }
 // 이 파일의 지문(stamp_build.py 가 배포 전에 채움). shop.json 의 html 값과 다르면 캐시에 남은 옛 페이지라는 뜻 → 같은 탭에서 한 번만 새로 읽는다.
-var APP_BUILD="5d64b747";
+var APP_BUILD="201c1aaa";
 function wkLoadShop(){
   try{
     fetch("shop.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
