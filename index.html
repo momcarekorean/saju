@@ -1090,6 +1090,8 @@ h1,h2,h3,h4,th{text-wrap:balance}
 .ben-tag.chg{font-weight:700}
 .ben-tag.chg.n{border-color:var(--seal);background:var(--seal);color:#fff}
 .ben-tag.chg.u{border-color:var(--to);color:var(--to)}
+.ben-new a{color:var(--seal);font-weight:700}
+.ben-new b{color:var(--seal)}
 /*BEN:CSS:END*/
 /*COSM:CSS:BEGIN*/
 /* 화장품 성분 확인 탭 */
@@ -1512,6 +1514,60 @@ h1,h2,h3,h4,th{text-wrap:balance}
 #tab-dl button.dl-btnb{width:auto;margin:4px 0 6px;letter-spacing:normal;font-family:inherit;appearance:none;cursor:pointer}
 #tab-dl .dl-hires .dl-sub:last-child{margin-bottom:0}
 /*DL:CSS:END*/
+/*AID:CSS:BEGIN*/
+/* 양육지원금 계산기 탭 */
+.aid-lead{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.aid-call{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--to);background:rgba(184,134,43,.12);border-radius:0 3px 3px 0;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.aid-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:14px;border:1px solid var(--rule);border-radius:3px;background:var(--paper)}
+.aid-form .fld{display:block;min-width:0}
+.aid-form .wide{grid-column:1/-1}
+.aid-form label{display:block;font-size:12px;color:var(--ink-3);margin:0 0 3px}
+.aid-form select{width:100%;padding:9px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;min-height:42px}
+.aid-form select:focus-visible,.aid-chip:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.aid-hint{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+.aid-chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.aid-chip{appearance:none;margin:0;width:auto;letter-spacing:normal;font-family:inherit;font-weight:400;transition:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);padding:5px 12px;border-radius:99px;font-size:13.5px;cursor:pointer;line-height:1.4}
+.aid-chip:hover{background:var(--paper-2);border-color:var(--seal);color:var(--ink)}
+.aid-chip.on,.aid-chip.on:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+#aidOut{margin:16px 0 0}
+.aid-sum{margin:0 0 12px;padding:14px;border:1px solid var(--seal);border-radius:3px;background:var(--card)}
+.aid-sum p{margin:0 0 8px;font-size:15px;line-height:1.75;color:var(--ink)}
+.aid-sum p:last-child{margin-bottom:0}
+.aid-sum ul{margin:0 0 8px;padding-left:18px;font-size:14px;line-height:1.7}
+.aid-sum .pos{color:var(--mok)}
+.aid-sum .neg,.aid-cash .neg{color:var(--hwa)}
+.aid-cash .pos{color:var(--mok)}
+.aid-s{font-size:13px!important;color:var(--ink-2)!important}
+.aid-box{padding:12px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);font-size:14px;line-height:1.7}
+.aid-own,.aid-cash,.aid-unk{margin:12px 0 0;padding:11px 13px;border:1px solid var(--rule);border-left:4px solid var(--seal);border-radius:0 3px 3px 0;background:var(--card);font-size:13.5px;line-height:1.7;color:var(--ink)}
+.aid-own>b,.aid-cash>b,.aid-unk>b{display:block;margin:0 0 4px;font-size:13.5px;color:var(--seal)}
+.aid-own p{margin:0 0 6px}
+.aid-own p:last-child{margin-bottom:0}
+.aid-cash ul,.aid-unk ul{margin:0;padding-left:18px}
+.aid-cash li,.aid-unk li{margin:0 0 3px}
+.aid-unk{margin-top:16px;border-left-color:var(--to)}
+.aid-unk>b{color:var(--to)}
+.aid-tbw{margin:12px 0 0;overflow-x:auto}
+.aid-tb{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+.aid-tb caption{caption-side:top;text-align:left;margin:0 0 4px;font-size:12.5px;color:var(--ink-3)}
+.aid-tb th,.aid-tb td{padding:6px 8px;border:1px solid var(--rule);text-align:right;white-space:nowrap}
+.aid-tb thead th{background:var(--paper-2);text-align:center;font-weight:700;color:var(--ink)}
+.aid-tb tbody th{background:var(--paper-2);text-align:left;font-weight:700;color:var(--ink);white-space:normal;min-width:84px}
+.aid-sm{display:block;margin-top:1px;font-size:11px;font-weight:400;color:var(--ink-3);line-height:1.4}
+.aid-tb tr.tot th,.aid-tb tr.tot td{font-weight:700;background:var(--card)}
+.aid-tb tr.sel th,.aid-tb tr.sel td{background:rgba(168,50,42,.08)}
+.aid-me{display:inline-block;margin-left:4px;padding:0 7px;border-radius:99px;background:var(--seal);color:#fff;font-size:11px;font-weight:700}
+.aid-src{margin:12px 0 0;padding:8px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--card);font-size:13.5px;line-height:1.7}
+.aid-src>summary{font-weight:700;color:var(--seal);cursor:pointer}
+.aid-src ul{margin:8px 0 0;padding-left:18px}
+.aid-src li{margin:0 0 5px}
+.aid-src a{color:var(--seal)}
+@media (max-width:480px){
+  .aid-tb{font-size:12px}
+  .aid-tb th,.aid-tb td{padding:5px 6px}
+  .aid-sum p{font-size:14.5px}
+}
+/*AID:CSS:END*/
 
 </style>
 
@@ -1611,13 +1667,15 @@ h1,h2,h3,h4,th{text-wrap:balance}
          alt="우리동네 혜택 — 사는 지역과 시기를 고르면 임신·출산·육아 지원 사업을 찾아 줍니다">
     <span class="tbnow">지금 보는 중</span>
   </button>
+  <button type="button" class="tb gx" role="tab" aria-selected="false" data-tab="tab-aid" data-grp="aid">
+    <img src="tab-aid.jpg" width="800" height="597" decoding="async"
+         alt="양육지원금 계산기 · 아이가 태어난 달과 어린이집 입소 시기를 고르면 지금 제도와 2027년 개편 금액을 견줘 줍니다">
+    <span class="tbnow">지금 보는 중</span>
+  </button>
 </nav>
 
 <div id="tab-saju">
 
-<p class="upd"><b>업데이트 11/12</b> 날짜 칸에 20261016처럼 숫자 8자리만 쳐도 2026-10-16으로 바뀌어요. 휴대폰 숫자 자판에는 - 가 없어서 고쳤어요</p>
-<p class="upd"><b>업데이트 11/6</b> 휴대폰 홈 화면에 이 사이트 바로가기를 만들 수 있어요. 맨 위 '홈 화면에 바로가기 만들기'를 누르면 안드로이드·아이폰별로 방법이 나와요. 앱을 설치하는 게 아니라 바로가기 아이콘만 만들어요</p>
-<p class="upd"><b>업데이트 11/6</b> 태어난 지역을 시·군까지 고를 수 있어요(전국 161곳). 강원이 춘천뿐이라는 방문자 의견을 반영했어요 · 저장해 둔 기록과 공유 주소는 그대로 열려요</p>
 
 <p class="sub" style="margin:0 0 18px">생년월일과 태어난 시각으로 사주 여덟 글자를 계산합니다. 절기와 진태양시를 적용하고, <b>무엇을 어떻게 보정했는지 전부 아래에 표시</b>합니다.</p>
 
@@ -2019,10 +2077,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 </div>
 <div id="tab-pick" class="hidden">
 
-<p class="upd"><b>업데이트 11/12</b> 날짜 칸에 20261016처럼 숫자 8자리만 쳐도 2026-10-16으로 바뀌어요. 휴대폰 숫자 자판에는 - 가 없어서 고쳤어요</p>
-<p class="upd"><b>업데이트 11/6</b> 점수를 어떤 비율로 매겼는지 결과 맨 위에 적었어요(다섯 기운 20%, 계절 20%, 부모님 15% …). 풀이하는 분마다 기준이 달라서 이 도구의 기준을 밝혀 뒀어요</p>
-<p class="upd"><b>업데이트 11/6</b> 결과 풀이를 쉬운 말로 바꿨어요. 항목마다 초록·노랑·빨강 신호등으로 한눈에 보고, 어려운 말은 접어 둔 풀이에서 볼 수 있어요 · 방문자 의견을 반영했어요</p>
-<p class="upd"><b>업데이트 11/6</b> 태어날 지역을 시·군까지 고를 수 있어요(전국 161곳)</p>
 
 <div class="card" id="phCard">
   <h2>내 택일 기록 <span class="hcnt" id="phCnt"></span></h2>
@@ -2394,7 +2448,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 </div>
 
 <div id="tab-growth" class="hidden">
-<p class="upd"><b>업데이트 11/12</b> 날짜 칸에 20261016처럼 숫자 8자리만 쳐도 2026-10-16으로 바뀌어요. 휴대폰 숫자 자판에는 - 가 없어서 고쳤어요</p>
 <div class="card hidden" id="gListCard">
   <h2>저장한 기록</h2>
   <div class="gtw" id="gList"></div>
@@ -2488,7 +2541,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 </div>
 </div>
 <div id="tab-week" class="hidden">
-<p class="upd"><b>업데이트 11/12</b> 날짜 칸에 20261016처럼 숫자 8자리만 쳐도 2026-10-16으로 바뀌어요. 휴대폰 숫자 자판에는 - 가 없어서 고쳤어요</p>
 <div class="card">
   <h2>주차별 우리 아기</h2>
   <p class="sub" style="margin-top:0">주차를 고르면 아기와 엄마 몸에 일어나는 일, 이번 주 검사와 챙길 것을 한 화면에서 볼 수 있어요. 임신 주수는 마지막 생리 시작일 기준이에요.</p>
@@ -2514,7 +2566,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 </div>
 
 <div id="tab-check" class="hidden">
-<p class="upd"><b>업데이트 11/12</b> 날짜 칸에 20261016처럼 숫자 8자리만 쳐도 2026-10-16으로 바뀌어요. 휴대폰 숫자 자판에는 - 가 없어서 고쳤어요</p>
 <div class="card">
   <h2>시기별 신청 체크리스트</h2>
   <p class="sub" style="margin-top:0">시기를 고르면 그때 신청할 것, 검사와 휴가, 살 것(필수와 선택), 안전 수칙을 한 화면에서 볼 수 있어요. 예정일을 몰라도 시기만 넘겨 보면 돼요. 제도는 바뀔 수 있으니 신청 전에 기관에서 한 번 더 확인해 주세요.</p>
@@ -2605,10 +2656,11 @@ h1,h2,h3,h4,th{text-wrap:balance}
 <!--BF:HTML:END-->
 <!--BEN:HTML:BEGIN-->
 <div id="tab-benefit" class="hidden">
-<p class="upd"><b>업데이트 11/9</b> 혜택 카드마다 지원 금액 칸이 생겼어요. 일수·순위별 금액은 표로 보고, 금액이 없는 카드는 해당 지자체 누리집으로 바로 갈 수 있어요. 산모·신생아 건강관리는 일수·소득유형별 금액표도 붙였어요</p>
+<p class="upd"><b>업데이트 12/4</b> 2027년 개편(아이맞이지원금·아동기본수당)을 맨 위에 안내하고, 지금 제도와 금액을 견주는 양육지원금 계산기로 바로 갈 수 있게 했어요</p>
 <h2 class="ben-h">우리동네 임신·출산·육아 혜택 찾기</h2>
 <p class="ben-lead">사는 지역과 시기를 고르면 관련된 지원 사업을 찾아 줘요. 한부모, 기초수급, 장애처럼 특정 사유가 있어야 하는 혜택은 숨길 수 있어요.</p>
 <p class="ben-call">지자체가 직접 입력한 자료라 지역마다 양이 다르고, 빠진 혜택이나 오래된 내용이 있을 수 있어요. 신청 전에는 정부24나 해당 기관에서 꼭 확인하세요.</p>
+<p class="ben-call ben-new"><b>2027년 7월부터 바뀌어요.</b> 첫만남이용권·부모급여·아동수당이 아이맞이지원금(첫째 1,000만 원·둘째 1,200만 원·셋째 이상 1,500만 원)과 아동기본수당(13세 미만 월 20만 원)으로 바뀌고, 2027년 1~6월에 태어난 아이도 7월 이후 차액을 정산해 받아요. 아래 카드의 금액은 지금 제도 기준이에요. 내 아이는 얼마나 달라지는지 <a href="?tab=aid" data-aidgo="1">양육지원금 계산기</a>에서 견줘 볼 수 있어요. 아동수당법 개정안의 본회의 통과는 아직 확인 중이에요.</p>
 <div id="benBody"><p class="none">불러오는 중이에요…</p></div>
 </div>
 <!--BEN:HTML:END-->
@@ -2689,8 +2741,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 <!--COSM:HTML:END-->
 <!--ER:HTML:BEGIN-->
 <div id="tab-er" class="hidden">
-<p class="upd"><b>업데이트 11/6</b> 병원 찾기 탭이 생겼어요. 달빛어린이병원·응급의료기관·심야약국을 지역별로, 또는 내 위치에서 가까운 순으로 찾을 수 있어요</p>
-<p class="upd"><b>업데이트 11/7</b> 소아전문응급의료센터 14곳을 찾는 칸이 달빛어린이병원 옆에 생겼어요</p>
 <h2 class="er-h">우리동네 소아 야간·응급 병원, 심야약국</h2>
 <p class="er-lead">밤이나 휴일에 아이가 아플 때, 가까운 달빛어린이병원과 소아전문응급의료센터, 응급의료기관, 늦게까지 여는 약국을 한곳에서 찾아요. 전화와 길찾기로 바로 이어져요.</p>
 <div class="er-call" role="note">
@@ -2731,7 +2781,6 @@ h1,h2,h3,h4,th{text-wrap:balance}
 <!--ER:HTML:END-->
 <!--CC:HTML:BEGIN-->
 <div id="tab-cc" class="hidden">
-<p class="upd"><b>업데이트 11/10</b> 어린이집 찾기 탭이 생겼어요. 정원·현원·통학차량·입소대기 아동 수를 지역별로, 읍·면·동별로, 또는 내 위치에서 가까운 순으로 볼 수 있고 입소 가점 계산기도 있어요</p>
 <h2 class="cc-h">우리동네 어린이집 찾기</h2>
 <p class="cc-lead">사는 지역이나 내 위치를 고르면 어린이집의 정원, 현원, 통학차량, 입소대기 아동 수를 한곳에서 볼 수 있어요. 전화와 길찾기로 바로 이어져요. 등록대기 순서에 쓰이는 우선순위 점수는 '입소 가점 계산기'에서 미리 계산해 볼 수 있어요.</p>
 <div class="cc-modes" role="tablist" aria-label="이 탭에서 할 일 고르기">
@@ -2837,9 +2886,43 @@ h1,h2,h3,h4,th{text-wrap:balance}
 </div>
 </div>
 <!--CC:HTML:END-->
+<!--AID:HTML:BEGIN-->
+<div id="tab-aid" class="hidden">
+<p class="upd"><b>업데이트 12/4</b> 2027년 아이맞이지원금·아동기본수당 개편을 지금 제도와 견주는 계산기를 열었어요. 1~6월 출생 소급분도 반영했어요</p>
+<h2 class="aid-h">양육지원금 계산기: 지금 제도와 2027 개편 비교</h2>
+<p class="aid-lead">아이가 태어나는 달과 어린이집을 보낼 시기를 고르면, 지금 제도(첫만남이용권·부모급여·아동수당)와 2027년 개편(아이맞이지원금·아동기본수당·가정보육 가산금)으로 받는 금액을 나란히 보여 줘요. 2027년 1~6월에 태어난 아이는 7월 이후 정산으로 개편 금액을 받아요.</p>
+<p class="aid-call">2026년 12월 4일 기준이에요. 2027년 예산은 12월 2일 국회에서 확정됐지만, 아동수당법 개정안의 본회의 통과는 아직 확인하지 못했어요. 법이 확정되면 내용이 달라질 수 있어요. 신청 전에는 복지로나 정부24에서 꼭 확인하세요.</p>
+<div class="aid-form">
+  <div class="fld"><label for="aidBirth">아이가 태어난(태어날) 달</label><select id="aidBirth"></select></div>
+  <div class="fld"><label for="aidOrder">몇째 아이인가요</label><select id="aidOrder"><option value="1">첫째</option><option value="2">둘째</option><option value="3">셋째 이상</option></select></div>
+  <div class="fld"><label for="aidReg">사는 곳</label><select id="aidReg"><option value="base">수도권 등 기본 지역</option><option value="pref">우대지역(인구감소지역 등)</option></select></div>
+  <div class="fld wide"><label for="aidEntry">어린이집은 몇 개월부터 보내나요</label><select id="aidEntry"></select>
+    <div class="aid-chips" id="aidChips"></div>
+    <p class="aid-hint">예를 들어 2월생이 2028년 3월에 입소하면 생후 13개월부터예요. 그 전까지 13개월은 집에서 키우는 달(가정보육)로 계산해요.</p>
+  </div>
+</div>
+<div id="aidOut" aria-live="polite"></div>
+<div class="aid-unk"><b>아직 확인하지 못한 것</b>
+<ul>
+<li>아동수당법 개정안(아동기본수당 도입)이 국회 본회의를 통과했는지: 예산은 확정됐고, 법은 확인 중이에요.</li>
+<li>가정보육 가산금(월 30만 원)이 1~6월 출생아의 7월 이전 기간에도 정산되는지: 복지부 정산 설명에는 아이맞이지원금과 아동기본수당만 나와 있어요.</li>
+<li>개편 후에도 어린이집 보육료를 지금처럼 어린이집에 바로 지급하는지: 같다고 보고 비교에서 뺐어요. 복지부도 "보육료를 뺀 지원금"으로 비교했어요.</li>
+<li>2027~2028년 보육료 단가: 2026년 0세반 월 58.4만 원으로 계산했어요. 단가가 오르면 지금 제도의 어린이집 차액이 줄어서 개편이 더 유리해져요.</li>
+<li>가산금의 "어린이집 등" 범위(시간제보육·아이돌봄 이용 시)와 입소한 달을 어떻게 계산하는지.</li>
+<li>아이맞이지원금의 분기별 지급 시기와 신청 방식, 아동기본수당 지급일.</li>
+</ul></div>
+<details class="aid-src"><summary>계산 방식과 근거</summary>
+<ul>
+<li>지금 제도: 첫만남이용권 첫째 200만 원·둘째 이상 300만 원, 부모급여 0세 월 100만 원·1세 월 50만 원(어린이집을 쓰면 보육료를 뺀 차액만 현금: 0세반 보육료 58.4만 원이면 월 41.6만 원, 1세는 0원), 아동수당 월 10만 원. 출처: 보건복지부 2026년 부모급여 사업안내, 2025년 첫만남이용권 사업안내.</li>
+<li>2027 개편: 아이맞이지원금 첫째 1,000만 원·둘째 1,200만 원·셋째 이상 1,500만 원(우대지역 +500만 원, 출생 후 1년 동안 분기별 4회 현금), 아동기본수당 13세 미만 월 20만 원(현금 10만 + 지역사랑상품권 10만, 우대지역 30만), 0~1세 가정보육 가산금 월 30만 원. 출처: <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1491722&amp;mid=a10503010100&amp;nPage=1&amp;tag=" target="_blank" rel="noopener noreferrer">보건복지부 2026-08-28 보도자료</a>.</li>
+<li>1~6월 출생 소급: 출생월부터 먼저 현행 제도로 지급하고, 7월 이후 개편 급여를 지급할 때 1~6월 몫에서 이미 받은 금액을 빼고 일괄 지급해요. 출처: <a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1492776&amp;mid=a10503010100&amp;nPage=1&amp;tag=" target="_blank" rel="noopener noreferrer">보건복지부 2026-12-03 「2027년 예산 확정」 보도자료 붙임2</a>.</li>
+<li>복지부가 발표한 수치와 맞춰 봤어요. 일반지역 첫째를 13세 미만까지 보면 가정보육은 3,560만 원에서 4,840만 원(+1,280만 원), 어린이집은 보육료를 뺀 2,259만 원에서 4,120만 원이에요. 이 계산기도 같은 값이 나와요. 비교는 복지부와 같은 방식으로, 현행 아동수당도 13세 미만 월 10만 원으로 두었어요.</li>
+<li>생후 개월은 출생한 달을 0으로 세고, 부모급여는 출생월부터 24개월을 계산해요. 만 원 미만은 반올림해서 보여 줘요. 이 계산기는 참고용이고, 실제 지급액은 신청 후 결정돼요.</li>
+</ul></details>
+</div>
+<!--AID:HTML:END-->
 <!--DL:HTML:BEGIN-->
 <div id="tab-dl" class="hidden">
-<p class="upd"><b>업데이트 11/19</b> 산후조리원 &amp; 도우미 탭이 생겼어요. 산후도우미 업체와 영업 중인 산후조리원의 전화번호를 지역별로 찾고, 그 지역에서 내가 내는 돈과 산후조리비 지원까지 한곳에서 볼 수 있어요</p>
 <h2 class="dl-h">우리동네 산후조리원 &amp; 도우미 찾기</h2>
 <p class="dl-lead">사는 곳을 고르면 산후도우미 업체(정부 바우처 제공기관)와 영업 중인 산후조리원의 전화번호가 나와요. 산후도우미는 소득 유형과 아이 순서를 고르면 정부와 지자체 지원을 뺀 '내가 내는 돈'까지 계산해 드리고, 산후조리원은 그 지역 산후조리비 지원을 함께 보여 드려요.</p>
 <div class="dl-modes" role="tablist" aria-label="이 탭에서 찾을 것 고르기">
@@ -4526,7 +4609,7 @@ document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>{
     const on=(x===b); x.classList.toggle("on",on); x.setAttribute("aria-selected",on?"true":"false");
   });
   tgShow(b.dataset.grp);
-  ["tab-saju","tab-pick","tab-growth","tab-week","tab-check","tab-rank","tab-jp","tab-bf","tab-benefit","tab-cosm","tab-er","tab-cc","tab-dl"].forEach(id=>{
+  ["tab-saju","tab-pick","tab-growth","tab-week","tab-check","tab-rank","tab-jp","tab-bf","tab-benefit","tab-cosm","tab-er","tab-cc","tab-dl","tab-aid"].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.classList.toggle("hidden", id!==b.dataset.tab);
   });
@@ -4538,6 +4621,7 @@ document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.tab==="tab-jp" && typeof jpOnOpen==="function") jpOnOpen();
   if(b.dataset.tab==="tab-bf" && typeof bfOnOpen==="function") bfOnOpen();
   if(b.dataset.tab==="tab-benefit" && typeof benOnOpen==="function") benOnOpen();
+  if(b.dataset.tab==="tab-aid" && typeof aidOnOpen==="function") aidOnOpen();
   if(b.dataset.tab==="tab-cosm" && typeof cosmOnOpen==="function") cosmOnOpen();
   if(b.dataset.tab==="tab-er" && typeof erOnOpen==="function") erOnOpen();
   if(b.dataset.tab==="tab-cc" && typeof ccOnOpen==="function") ccOnOpen();
@@ -7304,6 +7388,200 @@ function dlHiVerdict(limit,sum){
   if(INIT_TAB==="dl"){ const b=document.querySelector('.tb[data-tab="tab-dl"]'); if(b){ b.click(); window.scrollTo(0,0); } }
 })();
 /*DL:JS:END*/
+/*AID:JS:BEGIN*/
+/* === AID-CORE START === */
+// 양육지원금 계산기: 현행(첫만남이용권·부모급여·아동수당)과 2027 개편(아이맞이지원금·아동기본수당·가정보육 가산금)을 견준다.
+// 금액은 천 원 단위 정수로 계산하고 화면에는 만 원으로 보인다. 근거: 보건복지부 2026-08-28·2026-12-03 보도자료, 2026 부모급여 사업안내(자세한 표는 화면 아래 '근거').
+const AID_FIRST={1:2000,2:3000,3:3000};      // 첫만남이용권(천 원): 첫째 200만, 둘째 이상 300만
+const AID_APEX={1:10000,2:12000,3:15000};    // 아이맞이지원금: 첫째 1,000만, 둘째 1,200만, 셋째 이상 1,500만
+const AID_PREF_APEX=5000;                    // 우대지역 +500만
+const AID_PAR0=1000, AID_PAR1=500;           // 부모급여 월 100만(0세), 50만(1세)
+const AID_DIFF0=416;                         // 0세 아이가 어린이집을 쓸 때 부모급여 현금 차액(월 41.6만 = 100만 - 0세반 보육료 58.4만, 2026 단가)
+const AID_OLD_CH=100, AID_NEW_CH=200, AID_NEW_CH_PREF=300, AID_GASAN=300;   // 아동수당 월 10만, 아동기본수당 월 20만(우대 30만), 가정보육 가산금 월 30만
+const AID_M13=156, AID_ENTRY_MIN=3;          // 13세 미만 = 156개월, 어린이집 입소는 생후 3개월부터 고를 수 있다
+const AID_EDD_KEY="momcare_edd";
+function aidEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function aidOrder(n){ n=+n; return n>=3?3:(n===2?2:1); }
+// 어린이집 입소 개월(출생월=0). 안 보내면 null
+function aidEntryOf(e){ if(e==null||e===""||e==="home") return null; const n=Math.floor(+e); return Number.isFinite(n)&&n>=0&&n<24?n:null; }
+function aidParseYm(s){ const m=/^(\d{4})-(\d{2})$/.exec(String(s||"")); if(!m) return null; const y=+m[1], mo=+m[2]; return (mo<1||mo>12||y<2000||y>2100)?null:y*12+(mo-1); }
+function aidYmLabel(n){ return Math.floor(n/12)+"년 "+(n%12+1)+"월"; }
+// 출생 시기 구분: before(2026년 이전) · retro(2027년 1~6월, 7월 이후 정산) · new(2027년 7월 이후)
+function aidRegime(b){ if(b==null) return ""; if(b<2027*12) return "before"; if(b<2027*12+6) return "retro"; return "new"; }
+// 만 원 표시(반올림). 0 이면 "0원"
+function aidCom(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+function aidMan(x){ const n=Math.round(x/10); return n===0?"0원":aidCom(n)+"만 원"; }
+function aidSign(x){ const n=Math.round(x/10); return n===0?"0원":(n>0?"+":"-")+aidCom(Math.abs(n))+"만 원"; }
+function aidNum(x){ const n=Math.round(x/10); return n===0?"0":aidCom(n); }
+function aidSnum(x){ const n=Math.round(x/10); return n===0?"0":(n>0?"+":"-")+aidCom(Math.abs(n)); }
+function aidWord(x){ const n=Math.round(x/10); return n>0?"늘어요":(n<0?"줄어요":"같아요"); }
+// 입소 시기 목록(생후 3~23개월)
+function aidEntryOpts(b){ const out=[]; for(let o=AID_ENTRY_MIN;o<24;o++) out.push({v:o,label:aidYmLabel(b+o)+"부터 (생후 "+o+"개월)"}); return out; }
+// 새 학기(3월) 입소: 생후 6개월 이후 처음 오는 3월
+function aidMarchEntry(b){ for(let o=6;o<24;o++) if((b+o)%12===2) return o; return null; }
+// 한 아이가 24개월 동안(출생월부터) 받는 금액과 13세 미만까지의 합계. pref=true 면 우대지역(개편 후 금액만)
+function aidCalc(order,entry,pref){
+  const o=aidOrder(order), e=aidEntryOf(entry);
+  let parent=0, home=0, home0=0, home1=0;
+  for(let m=0;m<24;m++){
+    if(e!==null&&m>=e){ parent+=m<12?AID_DIFF0:0; }
+    else { home++; if(m<12){ home0++; parent+=AID_PAR0; } else { home1++; parent+=AID_PAR1; } }
+  }
+  const nch=pref?AID_NEW_CH_PREF:AID_NEW_CH;
+  const nw={apex:AID_APEX[o]+(pref?AID_PREF_APEX:0), gasan:AID_GASAN*home, base24:nch*24, base13:nch*AID_M13};
+  nw.total24=nw.apex+nw.base24+nw.gasan; nw.total13=nw.apex+nw.base13+nw.gasan;
+  nw.cash24=nw.apex+nw.base24/2+nw.gasan; nw.coupon24=nw.base24/2;
+  nw.cash13=nw.apex+nw.base13/2+nw.gasan; nw.coupon13=nw.base13/2;
+  let od=null;
+  if(!pref){
+    od={first:AID_FIRST[o], parent:parent, child24:AID_OLD_CH*24, child13:AID_OLD_CH*AID_M13};
+    od.total24=od.first+od.parent+od.child24; od.total13=od.first+od.parent+od.child13;
+    od.cash24=od.parent+od.child24; od.cash13=od.parent+od.child13;
+  }
+  return {order:o, entry:e, home:home, home0:home0, home1:home1, day:24-home, pref:!!pref, old:od, nw:nw,
+    d24:od?nw.total24-od.total24:null, d13:od?nw.total13-od.total13:null,
+    dc24:od?nw.cash24-od.cash24:null, dc13:od?nw.cash13-od.cash13:null};
+}
+// 2027년 1~6월 출생아가 7월 전에 현행 제도로 먼저 받는 금액(출생월~6월)
+function aidPreJuly(order,entry,b){
+  const n=2027*12+6-b; if(n<1||n>6) return null;
+  const e=aidEntryOf(entry); let parent=0;
+  for(let m=0;m<n;m++){ if(e!==null&&m>=e) parent+=m<12?AID_DIFF0:0; else parent+=m<12?AID_PAR0:AID_PAR1; }
+  const first=AID_FIRST[aidOrder(order)], child=AID_OLD_CH*n;
+  return {n:n, first:first, parent:parent, child:child, total:first+parent+child};
+}
+// 입소 시기에 따른 설명 한 줄
+function aidEntryText(c,b){
+  if(c.entry===null) return "어린이집을 보내지 않고 집에서 키우면";
+  return "생후 "+c.entry+"개월("+aidYmLabel(b+c.entry)+")부터 어린이집을 보내면";
+}
+function aidTable(c){
+  const o=c.old, n=c.nw;
+  const r=(a,s,x,y,d)=>'<tr><th scope="row">'+a+'<span class="aid-sm">'+s+'</span></th><td>'+x+'</td><td>'+y+'</td><td>'+d+'</td></tr>';
+  let h='<div class="aid-tbw"><table class="aid-tb"><caption>생후 24개월까지(출생월부터 24개월), 기본 지역, 단위 만 원</caption><thead><tr><th>항목</th><th>현행</th><th>개편</th><th>차이</th></tr></thead><tbody>';
+  h+=r("출생 때 한 번","첫만남이용권 → 아이맞이지원금",aidNum(o.first),aidNum(n.apex),aidSnum(n.apex-o.first));
+  h+=r("0~1세 매달","부모급여 → 가정보육 가산금",aidNum(o.parent),aidNum(n.gasan),aidSnum(n.gasan-o.parent));
+  h+=r("아동수당","아동수당 → 아동기본수당",aidNum(o.child24),aidNum(n.base24),aidSnum(n.base24-o.child24));
+  h+='<tr class="tot"><th scope="row">24개월 합계</th><td>'+aidNum(o.total24)+'</td><td>'+aidNum(n.total24)+'</td><td>'+aidSnum(c.d24)+'</td></tr>';
+  h+='<tr class="tot"><th scope="row">13세 미만까지</th><td>'+aidNum(o.total13)+'</td><td>'+aidNum(n.total13)+'</td><td>'+aidSnum(c.d13)+'</td></tr>';
+  return h+'</tbody></table></div>';
+}
+// 돌봄 방식별 한눈에 보기: 안 보냄 / 생후 6개월 / 새 학기 3월 / 지금 고른 시기
+function aidScenarios(order,b,cur){
+  const list=[{k:"home",t:"안 보냄(가정보육)"},{k:6,t:"생후 6개월부터("+aidYmLabel(b+6)+")"}];
+  const m=aidMarchEntry(b); if(m!=null&&m!==6) list.push({k:m,t:"새 학기 "+aidYmLabel(b+m)+"(생후 "+m+"개월)"});
+  const ce=aidEntryOf(cur); if(ce!==null&&!list.some(x=>x.k===ce)) list.push({k:ce,t:"고른 시기 "+aidYmLabel(b+ce)+"(생후 "+ce+"개월)"});
+  return list.map(s=>{ const c=aidCalc(order,s.k,false); return {t:s.t,k:s.k,old:c.old.total24,nw:c.nw.total24,d24:c.d24,d13:c.d13,sel:(s.k==="home"?ce===null:s.k===ce)}; });
+}
+function aidScenTable(order,b,cur,retro){
+  const rows=aidScenarios(order,b,cur);
+  let h='<div class="aid-tbw"><table class="aid-tb aid-sc"><caption>어린이집을 보내는 시기별 24개월 합계, 기본 지역, 단위 만 원</caption><thead><tr><th>돌봄 방식</th><th>현행</th><th>개편</th><th>'+(retro?"소급":"차이")+'</th><th>13세까지</th></tr></thead><tbody>';
+  rows.forEach(s=>{ h+='<tr'+(s.sel?' class="sel"':'')+'><th scope="row">'+aidEsc(s.t)+(s.sel?' <span class="aid-me">내 선택</span>':'')+'</th><td>'+aidNum(s.old)+'</td><td>'+aidNum(s.nw)+'</td><td>'+aidSnum(s.d24)+'</td><td>'+aidSnum(s.d13)+'</td></tr>'; });
+  return h+'</tbody></table></div>';
+}
+// 선택한 값으로 결과 화면을 만든다(순수 함수: 화면 연결은 아래 IIFE)
+function aidView(st){
+  const b=aidParseYm(st.birth); if(b==null) return "";
+  const reg=aidRegime(b), ord=["","첫째","둘째","셋째 이상"][aidOrder(st.order)], pref=st.region==="pref";
+  if(reg==="before") return '<div class="aid-box"><b>2026년 12월 이전에 태어난 아이</b>는 이 계산기에서 다루지 않아요. 개편(아이맞이지원금·아동기본수당)은 2027년 7월부터 시작하고, 2027년 이후 출생아만 견줬어요. 이전 출생 아이가 2027년 7월 이후 어떻게 바뀌는지는 공식 자료로 확인하지 못했어요.</div>';
+  const c=aidCalc(st.order,st.entry,pref), retro=reg==="retro";
+  const who=aidYmLabel(b)+"생 "+ord+", "+aidEntryText(c,b);
+  let h='';
+  if(pref){
+    h+='<div class="aid-sum"><p><b>'+aidEsc(who)+'</b> 우대지역(복지부가 정한 곳)에서 개편 후 받는 금액이에요.</p><ul>'
+      +'<li>아이맞이지원금 <b>'+aidMan(c.nw.apex)+'</b> (출생 후 1년, 분기별 4회 현금)</li>'
+      +'<li>아동기본수당 월 30만 원(현금 15만 + 지역사랑상품권 15만): 24개월 <b>'+aidMan(c.nw.base24)+'</b>, 13세 미만까지 <b>'+aidMan(c.nw.base13)+'</b></li>'
+      +'<li>가정보육 가산금 월 30만 원 x '+c.home+'개월 = <b>'+aidMan(c.nw.gasan)+'</b></li>'
+      +'<li>24개월 합계 <b>'+aidMan(c.nw.total24)+'</b>, 13세 미만까지 <b>'+aidMan(c.nw.total13)+'</b></li></ul>'
+      +'<p class="aid-s">우대지역은 현행 아동수당에도 지역 가산이 있어서, 지금 제도와의 차이는 계산하지 않았어요. 어느 지역이 우대지역인지는 복지부 발표를 확인하세요.</p></div>';
+  }else{
+    const word=aidWord(c.d24);
+    h+='<div class="aid-sum"><p><b>'+aidEsc(who)+'</b></p><p>생후 24개월까지 현행 제도로는 <b>'+aidMan(c.old.total24)+'</b>, 개편 금액은 <b>'+aidMan(c.nw.total24)+'</b>이라서 <b class="'+(c.d24<0?'neg':'pos')+'">'+aidSign(c.d24)+'</b> '+word+'. 13세 미만까지 보면 현행 '+aidMan(c.old.total13)+', 개편 '+aidMan(c.nw.total13)+'으로 <b class="'+(c.d13<0?'neg':'pos')+'">'+aidSign(c.d13)+'</b> '+aidWord(c.d13)+'.</p>';
+    if(retro) h+='<p class="aid-s">2027년 1~6월에 태어나서 먼저 현행 제도로 받고, 7월 이후 개편 금액과의 차액을 정산해요. 위 차이가 곧 소급으로 늘거나 줄어드는 금액이에요.</p>';
+    else h+='<p class="aid-s">2027년 7월 이후 출생은 처음부터 개편 제도로 받아요. 위 현행 금액은 지금 제도가 그대로였다면 받았을 금액이에요.</p>';
+    h+='</div>';
+  }
+  // 가정보육으로 받는 달
+  const nobody=c.entry===null;
+  let own='<div class="aid-own"><b>어느 달을 가정보육으로 보나</b>';
+  if(nobody) own+='<p>24개월 내내 집에서 키우는 경우예요. 0세 '+c.home0+'개월은 부모급여 월 100만 원, 1세 '+c.home1+'개월은 월 50만 원을 그대로 받아요.</p>';
+  else own+='<p>출생월부터 생후 '+(c.entry-1)+'개월까지 <b>'+c.home+'개월</b>이 가정보육이에요. 이 중 0세 구간 '+c.home0+'개월은 부모급여 월 100만 원 전액'+(c.home1?', 1세 구간 '+c.home1+'개월은 월 50만 원':'')+'을 받아요.</p>'
+      +'<p>어린이집을 다니는 '+c.day+'개월은 부모급여 대신 보육료(어린이집에 바로 지급)를 쓰고, 남는 차액만 현금으로 받아요. 0세는 월 41.6만 원, 1세는 0원이에요. 개편 후에는 이 달들의 가정보육 가산금 월 30만 원을 못 받아요.</p>';
+  own+='<p class="aid-s">가정보육은 사람이 아니라 양육 방식이에요. 0~1세 아이를 어린이집 등에 보내지 않고 집에서 키우는 경우를 말해요.</p></div>';
+  h+=own;
+  if(!pref){
+    h+=aidTable(c);
+    const cc=c.old.cash24, nc=c.nw.cash24;
+    h+='<div class="aid-cash"><b>현금과 상품권을 나눠 보면</b><ul>'
+      +'<li>현행 24개월: 현금 '+aidMan(cc)+' + 첫만남이용권(카드 포인트) '+aidMan(c.old.first)+'</li>'
+      +'<li>개편 24개월: 현금 '+aidMan(nc)+' + 지역사랑상품권 '+aidMan(c.nw.coupon24)+'</li>'
+      +'<li>현금만 비교하면 24개월 <b class="'+(c.dc24<0?'neg':'pos')+'">'+aidSign(c.dc24)+'</b>, 13세 미만까지 <b class="'+(c.dc13<0?'neg':'pos')+'">'+aidSign(c.dc13)+'</b></li>'
+      +'<li>13세 미만까지 상품권은 모두 '+aidMan(c.nw.coupon13)+'(아동기본수당 월 20만 원 중 10만 원)</li></ul></div>';
+    h+=aidScenTable(c.order,b,st.entry,retro);
+    const pj=retro?aidPreJuly(st.order,st.entry,b):null;
+    if(pj) h+='<div class="aid-own"><b>7월 전에 먼저 받는 금액(현행 제도 기준)</b><p>'+aidYmLabel(b)+'부터 2027년 6월까지 '+pj.n+'개월 동안 첫만남이용권 '+aidMan(pj.first)+' + 부모급여 '+aidMan(pj.parent)+' + 아동수당 '+aidMan(pj.child)+' = <b>'+aidMan(pj.total)+'</b>을 먼저 받아요. 7월 이후 개편 금액에서 이미 받은 만큼을 빼고 나머지를 한꺼번에 받아요.</p></div>';
+  }
+  return h;
+}
+/* === AID-CORE END === */
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$("tab-aid")) return;
+  let ready=false;
+  function births(){
+    const out=[{v:"2026-12",l:"2026년 12월 이전"}];
+    for(let y=2027;y<=2028;y++) for(let m=1;m<=12;m++){ const v=y+"-"+String(m).padStart(2,"0"); out.push({v:v,l:y+"년 "+m+"월"}); }
+    return out;
+  }
+  function fillBirth(){
+    $("aidBirth").innerHTML=births().map(o=>'<option value="'+o.v+'">'+o.l+'</option>').join("");
+    $("aidBirth").value="2027-03";
+  }
+  // 저장해 둔 예정일이 있으면 그 달로 시작(이 기기에만 저장된 값을 읽기만 한다)
+  function eddBirth(){
+    try{
+      const v=localStorage.getItem(AID_EDD_KEY); if(!v||typeof edValid==="function"&&!edValid(v)) return null;
+      const k=v.slice(0,7); return births().some(o=>o.v===k)?k:null;
+    }catch(e){ return null; }
+  }
+  function fillEntry(keep){
+    const b=aidParseYm($("aidBirth").value), sel=$("aidEntry");
+    if(b==null||aidRegime(b)==="before"){ sel.innerHTML='<option value="home">어린이집 안 보냄(가정보육)</option>'; $("aidChips").innerHTML=""; sel.disabled=true; return; }
+    sel.disabled=false;
+    let h='<option value="home">어린이집 안 보냄(가정보육)</option>';
+    aidEntryOpts(b).forEach(o=>{ h+='<option value="'+o.v+'">'+aidEsc(o.label)+'</option>'; });
+    sel.innerHTML=h;
+    sel.value=(keep!=null&&[].some.call(sel.options,x=>x.value===String(keep)))?String(keep):"home";
+    const m=aidMarchEntry(b), chips=[["home","어린이집 안 보냄"],[6,"생후 6개월부터"]];
+    if(m!=null) chips.push([m,"새 학기 "+aidYmLabel(b+m)+"부터"]);
+    $("aidChips").innerHTML=chips.map(x=>'<button type="button" class="aid-chip" data-e="'+x[0]+'">'+aidEsc(x[1])+'</button>').join("");
+  }
+  function state(){ return {birth:$("aidBirth").value, order:$("aidOrder").value, region:$("aidReg").value, entry:$("aidEntry").value}; }
+  function render(){ $("aidOut").innerHTML=aidView(state()); }
+  function sync(){
+    const sel=$("aidEntry"), now=sel.value;
+    [].forEach.call($("aidChips").querySelectorAll(".aid-chip"),x=>x.classList.toggle("on",x.dataset.e===now));
+  }
+  function init(){
+    if(ready) return; ready=true;
+    fillBirth(); const e=eddBirth(); if(e) $("aidBirth").value=e;
+    fillEntry(null); render(); sync();
+  }
+  $("aidBirth").addEventListener("change",()=>{ const keep=$("aidEntry").value; fillEntry(keep==="home"?null:keep); render(); sync(); });
+  ["aidOrder","aidReg","aidEntry"].forEach(id=>$(id).addEventListener("change",()=>{ render(); sync(); }));
+  $("aidChips").addEventListener("click",ev=>{
+    const b=ev.target.closest(".aid-chip"); if(!b) return;
+    $("aidEntry").value=b.dataset.e; render(); sync();
+  });
+  // 우리동네 혜택 탭 맨 위 안내의 링크: 새로 고치지 않고 이 탭을 연다(막히면 ?tab=aid 로 이동)
+  document.addEventListener("click",ev=>{
+    const a=ev.target.closest&&ev.target.closest("[data-aidgo]"); if(!a) return;
+    const b=document.querySelector('.tb[data-tab="tab-aid"]'); if(b){ ev.preventDefault(); b.click(); }
+  });
+  window.aidOnOpen=function(){ init(); };
+  if(INIT_TAB==="aid"){ const b=document.querySelector('.tb[data-tab="tab-aid"]'); if(b){ b.click(); window.scrollTo(0,0); } }
+})();
+/*AID:JS:END*/
 // 블로그 글에서 ?tab=pick 으로 들어오면 택일 탭을 바로 연다
 (function(){
   if(INIT_TAB!=="pick") return;
@@ -8592,7 +8870,7 @@ function wkApplyShop(j){
   return changed;
 }
 // 이 파일의 지문(stamp_build.py 가 배포 전에 채움). shop.json 의 html 값과 다르면 캐시에 남은 옛 페이지라는 뜻 → 같은 탭에서 한 번만 새로 읽는다.
-var APP_BUILD="e223e2fb";
+var APP_BUILD="799e118b";
 function wkLoadShop(){
   try{
     fetch("shop.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{
