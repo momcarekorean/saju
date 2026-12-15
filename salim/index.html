@@ -197,6 +197,7 @@ dialog p{margin:0 0 10px}
 .baby .live{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--ybg);border:2px solid var(--line);padding:6px 10px;margin:6px 0;font:16px var(--j)}
 .bb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.bb .px{min-height:46px;padding:6px 4px;font-size:15px}
 .bl{margin-top:10px}.bl summary{cursor:pointer;font:15px var(--j)}.bl .list{margin-top:8px}
+.bl .bf{margin-top:8px}.bl .bf button{font-size:13px;padding:5px 8px}
 .bars{display:grid;gap:8px;margin:6px 0}.bar{display:grid;grid-template-columns:68px 1fr;gap:2px 8px;align-items:center}.bar .bn{font:15px var(--j);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .bt{height:16px;border:2px solid var(--line);background:var(--card)}.bar .bt i{display:block;height:100%;background:var(--c)}.bar .bv{grid-column:2;font-size:13px;color:var(--sub)}
 .pic{border:2px solid var(--line);padding:0;width:34px;height:34px;flex:none;background:var(--card);cursor:pointer}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 img.xphoto{display:block;max-width:100%;max-height:60vh;margin:8px auto;border:2px solid var(--line)}
@@ -1142,6 +1143,11 @@ function paintXHome(){
 
 /* ---------- 아기 기록 (수유 · 기저귀 · 잠) ---------- */
 const SIDE={L:'왼쪽',R:'오른쪽',F:'분유'};
+/* 기록 보기 필터: 종류를 누르면 그 종류만 보여요 (이 폰에만 기억) */
+const BF=[['all','전체'],['L','🤱 왼쪽'],['R','🤱 오른쪽'],['F','🍼 분유'],['w','💧 소변'],['d','💩 대변'],['sleep','😴 잠']];
+const BF_NAME={L:'왼쪽 수유',R:'오른쪽 수유',F:'분유',w:'소변',d:'대변',sleep:'잠'};
+const bkind=r=>r.kind==='feed'?r.side:r.kind==='diaper'?(r.t==='d'?'d':'w'):r.kind==='sleep'?'sleep':'';
+S.bf=ls.get('dul.bf')||'all';
 function paintBaby(){
  const el=$('#babyC');if(!el)return;
  const all=[...S.baby].sort((a,b)=>(b.at||0)-(a.at||0)),now=Date.now(),t0=pY(today()).getTime();
@@ -1149,6 +1155,7 @@ function paintBaby(){
  const sleep=all.find(r=>r.kind==='sleep'&&!r.end&&now-r.at<16*3600e3);
  const lastBreast=feeds.find(r=>r.side==='L'||r.side==='R'),next=lastBreast?(lastBreast.side==='L'?'R':'L'):'L';
  const td=all.filter(r=>r.at>=t0),tf=td.filter(r=>r.kind==='feed'),ml=tf.reduce((s,r)=>s+(Number(r.ml)||0),0),dp=td.filter(r=>r.kind==='diaper').length;
+ const bf=BF.some(x=>x[0]===S.bf)?S.bf:'all',sh=bf==='all'?td:td.filter(r=>bkind(r)===bf);
  const row=r=>{const w=r.kind==='feed'?(r.side==='F'?`🍼 분유 ${Number(r.ml)||0}ml`:`🤱 ${SIDE[r.side]||''} 수유${r.end?` ${Math.max(1,Math.round((r.end-r.at)/60000))}분`:' 중'}`):r.kind==='diaper'?(r.t==='d'?'💩 대변':'💧 소변'):`😴 잠${r.end?` ${ago(r.end-r.at)}`:' 자는 중'}`;
   return `<div class="row" data-bid="${esc(r.id)}"><span class="date">${hm(r.at)}</span><div class="m"><span class="tt"><span>${w}</span>${whoB(r.by)}</span></div><button class="x" data-act="xbdel" data-b="${esc(r.id)}" aria-label="지우기">✕</button></div>`};
  el.innerHTML=`<div class="bh"><b class="j">🍼 아기 기록</b><span>오늘 수유 ${tf.length}회${ml?` · 분유 ${ml}ml`:''} · 기저귀 ${dp}회</span></div>
@@ -1158,7 +1165,9 @@ function paintBaby(){
  <div class="bb"><button class="px ${next==='L'?'y':''}" data-act="xfeed" data-s="L">🤱 왼쪽</button><button class="px ${next==='R'?'y':''}" data-act="xfeed" data-s="R">🤱 오른쪽</button><button class="px" data-act="xfeed" data-s="F">🍼 분유</button>
  <button class="px" data-act="xdiaper" data-s="w">💧 소변</button><button class="px" data-act="xdiaper" data-s="d">💩 대변</button>${sleep?'':'<button class="px" data-act="xsleep">😴 잠</button>'}</div>
  ${lastBreast?`<p class="lab">다음은 ${SIDE[next]} 차례예요.</p>`:''}
- <details class="bl"><summary>오늘 기록 ${td.length}개</summary><div class="list">${td.length?td.map(row).join(''):'<div class="empty">오늘 기록이 없어요</div>'}</div></details>`;
+ <details class="bl"${S.blOpen?' open':''}><summary>오늘 기록 ${td.length}개${bf!=='all'?` · ${BF_NAME[bf]}만 보는 중`:''}</summary>
+ <span class="opt bf" data-xbf>${BF.map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${bf===k}">${t} ${k==='all'?td.length:td.filter(r=>bkind(r)===k).length}</button>`).join('')}</span>
+ <div class="list">${sh.length?sh.map(row).join(''):`<div class="empty">${td.length&&bf!=='all'?`오늘 ${BF_NAME[bf]} 기록이 없어요`:'오늘 기록이 없어요'}</div>`}</div></details>`;
 }
 async function babyAdd(d){if(!needMe())return false;const r=col('baby').doc();return W(()=>r.set({...d,by:S.me}))}
 
@@ -1371,7 +1380,8 @@ act=async function(a,t,id){
  return _act(a,t,id);
 };
 document.addEventListener('click',async e=>{
- const g=e.target.closest('[data-xpk] button,[data-xpw] button,.xpi,[data-xper] button,[data-xpush],[data-xbk],[data-xbaby],[data-xfs]');if(!g)return;
+ const g=e.target.closest('[data-xbf] button,[data-xpk] button,[data-xpw] button,.xpi,[data-xper] button,[data-xpush],[data-xbk],[data-xbaby],[data-xfs]');if(!g)return;
+ if(g.matches('[data-xbf] button')){S.bf=g.dataset.v;S.blOpen=true;ls.set('dul.bf',S.bf);return paintBaby()}
  if(g.matches('[data-xpk] button')){dlgState.pk=g.dataset.v;dlgState.off={};return openPacks()}
  if(g.matches('[data-xpw] button')){dlgState.who=g.dataset.v;return openPacks()}
  if(g.matches('.xpi')){const i=g.dataset.i;dlgState.off[i]=!dlgState.off[i];return openPacks()}
@@ -1396,6 +1406,7 @@ render=function(){
  _render();
  if(B&&loaded)cleanup();
 };
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('#babyC details.bl'))S.blOpen=d.open},true);
 setInterval(()=>{if(B&&S.tab==='home'&&$('#babyC')&&document.visibilityState!=='hidden')paintBaby()},30000);
 
 /* ---------- 예시 화면 데이터 ---------- */
