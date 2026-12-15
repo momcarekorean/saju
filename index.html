@@ -665,6 +665,17 @@ header .soon .soon-list li{margin:0 0 6px}
 header .soon .soon-list li:last-child{margin:0}
 header .soon .soon-list b{display:block;color:var(--ink);font-weight:700}
 header .soon .soon-list span{display:block}
+/*NEWS:CSS:BEGIN 새로운 기능 공지: 직접 지울 때까지 고정 */
+header .news{margin:10px 0 0;padding:12px 14px;border:1px dashed var(--rule);border-left:4px solid var(--mok);border-radius:0 3px 3px 0;background:var(--card);font-size:13.5px;line-height:1.7;color:var(--ink-2)}
+header .news .news-h{margin:0 0 6px}
+header .news .news-tag{display:inline-block;margin:0 6px 0 0;padding:1px 9px;border:1px solid var(--mok);border-radius:99px;font-size:12px;font-weight:700;color:var(--mok)}
+header .news .news-list{margin:0;padding-left:20px}
+header .news .news-list li{margin:0 0 6px}
+header .news .news-list li:last-child{margin:0}
+header .news .news-list b{display:block;color:var(--ink);font-weight:700}
+header .news .news-list span{display:block}
+header .news .news-go{display:inline-block;margin-top:4px;font-weight:700;color:var(--mok)}
+/*NEWS:CSS:END*/
 /* 용품 순위 탭 */
 .rkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
 .rkbar input{flex:1 1 200px;width:auto;margin:0}
@@ -1619,6 +1630,14 @@ h1,h2,h3,h4,th{text-wrap:balance}
       <li><b>예방접종 일정</b><span>아기 생일을 넣으면 질병관리청 표준 일정에 맞춰 언제 어떤 접종을 맞는지 알려 줘요.</span></li>
     </ol>
   </div>
+  <!--NEWS:HTML:BEGIN 새로운 기능 공지: 내릴 때는 이 블록만 지우면 돼요-->
+  <div class="news" role="note">
+    <p class="news-h"><span class="news-tag">새로운 기능</span> 새 서비스가 열렸어요.</p>
+    <ul class="news-list">
+      <li><b>집안일 퀘스트</b><span>가족끼리 집안일을 퀘스트처럼 나눠 하고 함께 챙기는 앱이에요. 가입 없이 가족 최대 6명까지 초대할 수 있어요.</span><a class="news-go" href="?tab=salim" data-news-tab="tab-salim">예시 화면 보고 앱 받기 →</a></li>
+    </ul>
+  </div>
+  <!--NEWS:HTML:END-->
   <div class="pwa" id="pwaBox" hidden>
     <button type="button" class="pwa-btn" id="pwaBtn" aria-expanded="false" aria-controls="pwaPanel">홈 화면에 바로가기 만들기</button>
     <div class="pwa-panel" id="pwaPanel" hidden>
@@ -7745,6 +7764,15 @@ function aidView(st){
   window.addEventListener("load",()=>{ if(cur) window.salimOnOpen(); });   // 안내 판단 함수(pwaKind)가 아래 스크립트에 있어서 다 읽은 뒤 한 번 더
 })();
 /*SALIM:JS:END*/
+/*NEWS:JS:BEGIN*/
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("[data-news-tab]"); if(!a) return;
+  var b=document.querySelector('.tb[data-tab="'+a.getAttribute("data-news-tab")+'"]'); if(!b) return;
+  e.preventDefault(); b.click();
+  var t=document.getElementById(a.getAttribute("data-news-tab"));
+  if(t&&t.scrollIntoView) t.scrollIntoView({behavior:"smooth",block:"start"});
+});
+/*NEWS:JS:END*/
 // 블로그 글에서 ?tab=pick 으로 들어오면 택일 탭을 바로 연다
 (function(){
   if(INIT_TAB!=="pick") return;
