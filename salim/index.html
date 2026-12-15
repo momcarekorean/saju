@@ -188,6 +188,24 @@ dialog p{margin:0 0 10px}
 .sw{width:40px;padding:0!important}.sw i{display:block;width:22px;height:22px;margin:auto;background:var(--c);border:2px solid var(--line)}
 .priv{margin-top:12px;font-size:14px;color:var(--sub)}.priv summary{cursor:pointer;font:15px var(--j);color:var(--ink)}
 .px.red{background:var(--redbg);color:var(--red)}
+/* 추가 기능 */
+#xHome>.card{margin-bottom:12px}
+.xexp{display:block;width:100%;text-align:left;padding:12px;cursor:pointer;font:inherit;color:inherit}
+.xchips{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:14px}
+.baby,.xsum{padding:12px}.baby .bh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.baby .bh span{font-size:13px;color:var(--sub)}
+.baby .big,.xsum .big{font-size:17px;margin:8px 0}.baby .big small{color:var(--sub);font-size:13px}
+.baby .live{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--ybg);border:2px solid var(--line);padding:6px 10px;margin:6px 0;font:16px var(--j)}
+.bb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.bb .px{min-height:46px;padding:6px 4px;font-size:15px}
+.bl{margin-top:10px}.bl summary{cursor:pointer;font:15px var(--j)}.bl .list{margin-top:8px}
+.bars{display:grid;gap:8px;margin:6px 0}.bar{display:grid;grid-template-columns:68px 1fr;gap:2px 8px;align-items:center}.bar .bn{font:15px var(--j);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .bt{height:16px;border:2px solid var(--line);background:var(--card)}.bar .bt i{display:block;height:100%;background:var(--c)}.bar .bv{grid-column:2;font-size:13px;color:var(--sub)}
+.pic{border:2px solid var(--line);padding:0;width:34px;height:34px;flex:none;background:var(--card);cursor:pointer}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+img.xphoto{display:block;max-width:100%;max-height:60vh;margin:8px auto;border:2px solid var(--line)}
+.xpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.xpi .chk{box-shadow:none;width:30px;height:30px;font-size:18px}.xpi[aria-pressed=true] .chk{background:var(--ok);color:var(--dk)}.xpi[aria-pressed=false]{opacity:.5}
+label.ck{display:flex;gap:8px;align-items:center;font-size:15px;margin:8px 0;cursor:pointer}label.ck input{width:20px;height:20px;flex:none}
+.kidban{padding:12px;font-size:17px;background:var(--ybg)}
+body.kid #tabs [data-tab=cal],body.kid #tabs [data-tab=fridge],body.kid #tabs [data-tab=todo],body.kid #nq,body.kid [data-act=packs],body.kid #qf,body.kid #orderBtn,body.kid #p-home .x,body.kid #p-home .hint{display:none!important}
+body.kid nav.tabs div{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.kid #quests .t{font-size:19px}
 </style>
 </head>
 <body class="gated">
@@ -204,6 +222,7 @@ dialog p{margin:0 0 10px}
 
  <!-- HOME -->
  <section class="pane" id="p-home">
+  <div id="xHome"></div>
   <div class="sec"><h2>🏠 집안일 퀘스트</h2><span class="sum" id="qsum"></span><button class="px sm" data-act="order" id="orderBtn">순서</button></div>
   <div class="chips" id="qf"><button class="chip" data-f="all">전체</button><button class="chip" data-f="mine">내 담당</button><button class="chip" data-f="both">함께</button></div>
   <div id="quests"></div>
@@ -216,6 +235,7 @@ dialog p{margin:0 0 10px}
    <label class="lb">담당<span class="opt" data-g="who"></span></label>
    <button class="px y">추가</button>
   </form>
+  <button class="px" data-act="packs" type="button" style="width:100%;margin-top:12px">📦 계절 점검·아이 퀘스트 모음에서 고르기</button>
   <p class="hint">가족을 부르려면 위의 ⚙ → 초대 링크 보내기 (최대 6명)</p>
  </section>
 
@@ -272,6 +292,7 @@ dialog p{margin:0 0 10px}
 
  <!-- LOG -->
  <section class="pane" id="p-log" hidden>
+  <div id="xLog"></div>
   <div class="sec"><h2>📜 최근 활동</h2><span class="sum">최근 40개</span></div>
   <div class="card" id="logs"></div>
  </section>
@@ -426,13 +447,13 @@ function optHTML(g,v){
  if(g==='type')return [['daily','데일리'],['weekly','주간'],['instant','⚡ 수시']].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('');
  if(g==='dow')return [[-1,'요일 무관'],...DOW.map((d,i)=>[i,d])].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('');
  if(g==='xp')return XPS.map(x=>`<button type="button" data-v="${x}" aria-pressed="${v===x}">+${x} XP</button>`).join('');
- return [['both','함께'],...MEMS.map(k=>[k,nm(k)])].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${esc(t)}</button>`).join('');
+ return [['both','함께'],...MEMS.map(k=>[k,nm(k)]),...(g==='who'&&MEMS.length>1?[['rot','🔁 돌아가며']]:[])].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${v===k}">${esc(t)}</button>`).join('');
 }
 function paintNQ(){
  const f=$('#nq');
  for(const g of ['type','dow','xp','who'])f.querySelector(`[data-g=${g}]`).innerHTML=optHTML(g,S.nq[g]);
  f.querySelector('[data-wk]').hidden=S.nq.type!=='weekly';
- $('[data-g=twho]').innerHTML=optHTML('who',S.twho);
+ $('[data-g=twho]').innerHTML=optHTML('twho',S.twho);
 }
 function optClick(e,state,after){
  const b=e.target.closest('.opt button');if(!b)return false;
@@ -491,7 +512,7 @@ function renderFridge(){
  for(const p of places){
   const items=stock.filter(i=>(i.place||'냉장')===p).sort((x,y)=>(x.exp||'9999').localeCompare(y.exp||'9999'));
   if(!items.length&&S.sf==='all')continue;
-  h+=`<div class="grp"><b>${p}</b><em>${items.length}</em></div><div class="list">`+(items.length?items.map(i=>`<div class="row" data-id="${esc(i.id)}"><div class="m"><span class="tt"><span>${esc(i.name)}</span>${ddChip(i.exp)}</span>${i.exp?`<span class="ds">${esc(i.exp.slice(5).replace('-','.'))}까지</span>`:''}</div><span class="qty"><button class="x" data-act="qty" data-n="-1" aria-label="하나 줄이기">−</button><b>${Number(i.qty)||1}</b><button class="x" data-act="qty" data-n="1" aria-label="하나 늘리기">+</button></span><button class="x" data-act="delf" aria-label="삭제">✕</button></div>`).join(''):`<div class="empty">🧊 ${p} 칸이 비어 있어요</div>`)+'</div>';
+  h+=`<div class="grp"><b>${p}</b><em>${items.length}</em></div><div class="list">`+(items.length?items.map(i=>`<div class="row" data-id="${esc(i.id)}"><div class="m"><span class="tt"><span>${esc(i.name)}</span>${ddChip(i.exp)}</span>${i.exp?`<span class="ds">${esc(i.exp.slice(5).replace('-','.'))}까지</span>`:''}</div><span class="qty"><button class="x" data-act="qty" data-n="-1" aria-label="하나 줄이기">−</button><b>${Number(i.qty)||1}</b><button class="x" data-act="qty" data-n="1" aria-label="하나 늘리기">+</button></span><button class="px sm" data-act="eaten" aria-label="다 먹었어요. 장보기로 옮기기">다 먹음</button><button class="x" data-act="delf" aria-label="삭제">✕</button></div>`).join(''):`<div class="empty">🧊 ${p} 칸이 비어 있어요</div>`)+'</div>';
  }
  $('#stockList').innerHTML=h||'<div class="empty">🧊 냉장고가 텅 비었어요. 장보기에서 구매를 누르면 여기로 와요</div>';
 }
@@ -712,7 +733,7 @@ function snap(q){
  if(q.l)rows=rows.slice(0,q.l);
  return{docs:rows.map(r=>({id:r.id,data:()=>({...r.d})})),metadata:{fromCache:false}};
 }
-function notify(n){dirty.add(n);if(ntT)return;ntT=setTimeout(()=>{ntT=null;const ds=[...dirty];dirty.clear();for(const l of LSN)if(ds.includes(l.q.n)||ds.includes('*'))try{l.cb(snap(l.q))}catch(e){console.error(e)}},0)}
+function notify(n){dirty.add(n);if(ntT)return;ntT=setTimeout(()=>{ntT=null;const ds=[...dirty];dirty.clear();for(const l of LSN)if(ds.includes(l.q.n)||ds.includes('*'))try{l.cb(snap(l.q))}catch(e){console.error(e)};saveCache()},0)}
 function mkErr(e){const m=(e&&e.message)||String(e||'error'),x=new Error(m),c=e&&e.code;
  x.code=c==='42501'||/row-level security|permission|JWT/i.test(m)?'permission':(typeof navigator!=='undefined'&&navigator.onLine===false)||/fetch|network|Failed|timeout/i.test(m)?'unavailable':(c||'unknown');return x}
 async function rq(p){let r;try{r=await p}catch(e){throw mkErr(e)}if(r&&r.error)throw mkErr(r.error);return r?r.data:null}
@@ -726,17 +747,20 @@ function ref(n,id){
  const undo=(m,prev)=>{prev?m.set(id,prev):m.delete(id);notify(n)};
  return{id,
   async set(d){const m=cm(n),prev=m.get(id);m.set(id,{...d});notify(n);if(DEMO)return;
-   try{await rq(sb.from('items').upsert({board_id:B.id,col:n,id,data:d}))}catch(e){undo(m,prev);throw e}},
+   if(isOff()||obGet().length)return obAdd({o:'set',n,id,d});
+   try{await rq(sb.from('items').upsert({board_id:B.id,col:n,id,data:d}))}catch(e){if(e.code==='unavailable')return obAdd({o:'set',n,id,d});undo(m,prev);throw e}},
   async update(p){const m=cm(n),prev=m.get(id);if(prev){m.set(id,{...prev,...p});notify(n)}if(DEMO)return;
-   try{const ok=await rq(sb.rpc('patch_item',{b:B.id,c:n,i:id,p}));if(!ok){const e=new Error('not_found');e.code='not_found';throw e}}catch(e){if(prev)undo(m,prev);throw e}},
+   if(isOff()||obGet().length)return obAdd({o:'update',n,id,p});
+   try{const ok=await rq(sb.rpc('patch_item',{b:B.id,c:n,i:id,p}));if(!ok){const e=new Error('not_found');e.code='not_found';throw e}}catch(e){if(e.code==='unavailable')return obAdd({o:'update',n,id,p});if(prev)undo(m,prev);throw e}},
   async delete(){const m=cm(n),prev=m.get(id);m.delete(id);notify(n);if(DEMO)return;
-   try{await rq(sb.from('items').delete().match({board_id:B.id,col:n,id}))}catch(e){if(prev)undo(m,prev);throw e}}};
+   if(isOff()||obGet().length)return obAdd({o:'delete',n,id});
+   try{await rq(sb.from('items').delete().match({board_id:B.id,col:n,id}))}catch(e){if(e.code==='unavailable')return obAdd({o:'delete',n,id});if(prev)undo(m,prev);throw e}}};
 }
 const DB={collection:n=>Object.assign(query(n),{doc:id=>ref(n,id||rid()),add:async d=>{const r=ref(n,rid());await r.set(d);return r}})};
 
 async function loadAll(){
  const all=[];for(let from=0;;from+=1000){const d=await rq(sb.from('items').select('col,id,data').eq('board_id',B.id).order('col').order('id').range(from,from+999));all.push(...d);if(d.length<1000)break}
- C.clear();for(const r of all)cm(r.col).set(r.id,r.data);loaded=true;notify('*');
+ C.clear();for(const r of all)cm(r.col).set(r.id,r.data);obApply();loaded=true;notify('*');
 }
 async function loadMeta(){
  const b=await rq(sb.from('boards').select('id,name,invite_code,owner_mkey').eq('id',B.id).maybeSingle());
@@ -761,9 +785,40 @@ function subscribe(){
   .subscribe(st=>{if(st==='SUBSCRIBED'){if(wasSub)refreshAll();wasSub=true}});
 }
 let rfT=0;
-async function refreshAll(){if(DEMO||!B||Date.now()-rfT<1500)return;rfT=Date.now();try{if(await loadMeta())await loadAll();note('')}catch(e){if(e.code==='unavailable')note('인터넷 연결을 확인해 주세요. 연결되면 다시 맞춰요.')}}
+async function refreshAll(){if(DEMO||!B||Date.now()-rfT<1500)return;rfT=Date.now();try{if(await loadMeta()){await obFlush();await loadAll()}note('');offNote()}catch(e){if(e.code==='unavailable')offNote(true)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshAll()});
-window.addEventListener('online',()=>refreshAll());
+window.addEventListener('online',()=>{rfT=0;refreshAll()});
+window.addEventListener('offline',()=>offNote(true));
+
+/* ---------- 오프라인 입력: 인터넷이 끊겨도 적을 수 있게, 이 기기에 모아 두었다가 연결되면 올려요 ---------- */
+const isOff=()=>typeof navigator!=='undefined'&&navigator.onLine===false;
+const obKey=()=>B?'dul.ob.'+B.id:'';
+function obGet(){if(!B)return[];try{return JSON.parse(ls.get(obKey())||'[]')}catch(e){return[]}}
+function obPut(l){if(B)ls.set(obKey(),JSON.stringify(l))}
+function obAdd(op){const l=obGet();l.push(op);obPut(l);offNote(true);if(!isOff())setTimeout(()=>obFlush().then(ok=>{if(ok)offNote()}),1500)}
+function obApply(){for(const x of obGet()){const m=cm(x.n);if(x.o==='set')m.set(x.id,{...x.d});else if(x.o==='update'){const p=m.get(x.id);if(p)m.set(x.id,{...p,...x.p})}else m.delete(x.id)}}
+let obBusy=false;
+async function obFlush(){
+ if(DEMO||!B||!sb||obBusy)return true;let l=obGet();if(!l.length)return true;obBusy=true;const bid=B.id;
+ try{while(l.length&&B&&B.id===bid){const x=l[0];
+   try{if(x.o==='set')await rq(sb.from('items').upsert({board_id:bid,col:x.n,id:x.id,data:x.d}));
+    else if(x.o==='update')await rq(sb.rpc('patch_item',{b:bid,c:x.n,i:x.id,p:x.p}));
+    else await rq(sb.from('items').delete().match({board_id:bid,col:x.n,id:x.id}))}
+   catch(e){if(e.code==='unavailable')break}
+   l.shift();obPut(l)}}
+ finally{obBusy=false}
+ return !l.length;
+}
+function offNote(force){if(DEMO||!B)return;const n=obGet().length;
+ if(isOff()||force&&n)note(`인터넷이 끊겨 있어요. 적은 내용은 이 폰에 모아 두었다가 연결되면 올려요.${n?` (기다리는 기록 ${n}개)`:''}`);
+ else if(!n&&$('#note').textContent.indexOf('인터넷이 끊겨')===0)note('')}
+let cacheT=null;
+function saveCache(){if(DEMO||!B||!loaded||cacheT)return;cacheT=setTimeout(()=>{cacheT=null;if(!B||!loaded)return;
+ const c={};for(const[n,m]of C)if(n!=='photos')c[n]=[...m];
+ try{localStorage.setItem('dul.cache.'+B.id,JSON.stringify({t:Date.now(),b:{name:B.name,code:B.code,owner:B.owner,my:B.my},mems:MEMS,c}))}catch(e){}},800)}
+function loadCache(id){let j=null;try{j=JSON.parse(ls.get('dul.cache.'+id)||'null')}catch(e){}if(!j||!j.c)return false;
+ B={id,...j.b};MEMS=j.mems||[];C.clear();for(const n in j.c)for(const[k,v]of j.c[n])cm(n).set(k,v);obApply();loaded=true;db=DB;
+ if(!S.me||!MEMS.includes(S.me))S.me=B.my;notify('*');render();return true}
 
 /* ---------- 이 기기에 기억하는 보드 목록 (서버에는 보내지 않아요) ---------- */
 const myBoards=()=>{try{return JSON.parse(ls.get('dul.boards')||'[]')}catch(e){return[]}};
@@ -782,11 +837,11 @@ async function openBoard(id){
  closeAll();B={id};loaded=false;C.clear();db=DB;
  S.me=ls.get('dul.me.'+id);try{S.order=JSON.parse(ls.get('dul.order.'+id)||'[]')}catch(e){S.order=[]}
  note('보드를 불러오는 중…');
- try{if(!await loadMeta())return;await loadAll();subscribe();note('');gate(null)}
- catch(e){B=null;gate('home',e.code==='unavailable'?'인터넷 연결을 확인하고 다시 열어 주세요.':'보드를 열지 못했어요. 잠시 뒤 다시 해 주세요.')}
+ try{if(!await loadMeta())return;await obFlush();await loadAll();subscribe();note('');gate(null);offNote()}
+ catch(e){if(e.code==='unavailable'&&loadCache(id)){subscribe();gate(null);note('인터넷에 연결되지 않아 이 폰에 저장해 둔 내용을 보여 드려요. 새로 적은 내용은 연결되면 올라가요.');return}B=null;gate('home',e.code==='unavailable'?'인터넷 연결을 확인하고 다시 열어 주세요.':'보드를 열지 못했어요. 잠시 뒤 다시 해 주세요.')}
 }
 function closeAll(){if(chan&&sb)sb.removeChannel(chan);chan=null;B=null;loaded=false;C.clear();db=null;
- for(const k of ['members','quests','clears','taps','todos','fridge','events','products','coupons','log'])S[k]=k==='members'?{}:[];MEMS=[]}
+ for(const k of ['members','quests','clears','taps','todos','fridge','events','products','coupons','baby','stickers','photos','prefs','log'])S[k]=k==='members'?{}:[];MEMS=[]}
 function kicked(msg){const id=B&&B.id;if(id)forgetBoard(id);closeAll();if(dlg.open)closeD(false);gate('home',msg)}
 
 /* ---------- 처음 화면: 만들기 · 들어가기 ---------- */
@@ -902,9 +957,13 @@ function paintSettings(){
   <div class="acts" style="justify-content:flex-start;margin-top:4px">${MEMS.length<6?'<button class="px y" data-act="shareLink">초대 링크 보내기</button><button class="px" data-act="copyLink">링크 복사</button>':'<span class="lab">6명이 꽉 찼어요</span>'}${own?'<button class="px" data-act="newCode">코드 새로 만들기</button>':''}</div>
   <p class="lab">링크나 코드를 아는 사람은 누구나 들어올 수 있어요. 가족에게만 보내 주세요.${own?' 코드를 새로 만들면 예전 링크는 더 이상 안 통해요.':''}</p></div>
  <div class="grp"><b>구성원</b></div><div class="list">${MEMS.map(k=>`<div class="row ${cls(k)}" data-k="${esc(k)}">${face2(k)}<div class="m"><span class="tt"><span>${esc(nm(k))}</span>${role(k)?`<span class="dw">${esc(role(k))}</span>`:''}${k===B.my?'<span class="dw today">이 기기</span>':''}${k===B.owner?'<span class="dw">👑 주인</span>':''}</span></div><button class="x" data-act="rename" data-k="${esc(k)}" aria-label="${esc(nm(k))} 프로필 수정">✎</button>${own&&k!==B.my?`<button class="px sm" data-act="kick" data-k="${esc(k)}">내보내기</button>`:''}</div>`).join('')}</div>
+ <div class="grp"><b>🔔 폰 알림</b></div><div class="card inv" id="pushBox"><p class="lab">확인하는 중…</p></div>
+ <div class="grp"><b>🍼 아기 기록</b></div><div class="card inv"><label class="ck"><input type="checkbox" data-xbaby ${PF().baby?'checked':''}> 홈에 수유·기저귀·잠 기록 칸 보이기</label><p class="lab">아기 기록은 이 보드 가족만 보고, 30일이 지나면 저절로 지워져요.</p></div>
+ <div class="grp"><b>💾 백업</b></div><div class="card inv"><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="px" data-xbk="save">백업 파일 받기</button><button class="px" data-xbk="load">백업으로 되살리기</button></div><p class="lab">퀘스트·기록·일정·쿠폰을 파일 하나로 받아 둬요. 인증 사진은 빠져요. 되살리면 파일 속 내용이 이 보드에 다시 들어가요.</p></div>
  <div class="acts" style="justify-content:flex-start">${!DEMO&&!standalone()?'<button class="px" data-inst>📲 홈 화면에 추가</button>':''}<button class="px" data-act="switchB">다른 보드</button><button class="px" data-act="leave">이 기기에서 나가기</button>${own?'<button class="px red" data-act="delBoard">보드 완전히 지우기</button>':''}</div>
- <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록만 저장돼요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
+ <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록, 켜 둔 경우 아기 기록과 인증 사진만 저장돼요. 아기 기록은 30일, 인증 사진은 7일 뒤 저절로 지워져요. 알림을 켜면 알림을 보낼 주소(브라우저가 만든 무작위 주소)만 저장되고, 알림을 끄거나 보드를 나가면 지워져요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
  <div class="acts"><button class="px y" data-d="no">닫기</button></div>`;
+ paintPush();
  $('#bnF').onsubmit=async e=>{e.preventDefault();if(DEMO){toast('예시 화면이라 바꿀 수 없어요');return}const v=$('#bnI').value.trim().slice(0,20);if(!v)return;
   try{await rq(sb.from('boards').update({name:v}).eq('id',B.id));B.name=v;saveBoard();render();toast('보드 이름을 바꿨어요')}catch(x){toast('저장하지 못했어요')}};
 }
@@ -914,6 +973,7 @@ function editProfile(k){
  openD('profile',`<h3>프로필 바꾸기</h3><form id="pfF" class="form"><label class="lb">별명 (12자)<input id="pfN" maxlength="12" value="${esc(nm(k))}" required></label>
  <label class="lb">역할 (선택)<input id="pfR" maxlength="8" value="${esc(st.role)}" placeholder="예: 엄마"></label><span class="opt" id="pfRo">${ROLES.map(r=>`<button type="button" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</span>
  <label class="lb">캐릭터<span class="opt" id="pfL"></span></label><label class="lb">색<span class="opt" id="pfC"></span></label>
+ <label class="ck"><input type="checkbox" id="pfK" ${p.kid?'checked':''}> 🧒 아이 모드 (큰 글씨, 내 퀘스트와 상점만)</label>
  <p class="lab">실명 대신 별명을 써 주세요.</p><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
  const paint=()=>{$('#pfL').innerHTML=[['a','긴 머리'],['b','짧은 머리']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st.look===v}"><span class="mini">${faceRaw(v,st.ci)}</span>${t}</button>`).join('');
   $('#pfC').innerHTML=COL.map((c,i)=>`<button type="button" data-v="${i}" aria-pressed="${st.ci===i}" class="sw" style="--c:${c}" aria-label="색 ${i+1}"><i></i></button>`).join('')};paint();
@@ -922,7 +982,7 @@ function editProfile(k){
  $('#pfRo').onclick=e=>{const b=e.target.closest('button');if(b)$('#pfR').value=b.dataset.v};
  $('#pfF').onsubmit=async e=>{e.preventDefault();const v=$('#pfN').value.trim().slice(0,12);if(!v){toast('별명을 적어 주세요');return}
   const back=dlgKind==='profile'&&dlgState&&dlgState.fromSettings;closeD();
-  if(await W(()=>col('members').doc(k).set({...p,name:v,role:$('#pfR').value.trim().slice(0,8),look:st.look,ci:st.ci})))toast('프로필을 바꿨어요');
+  if(await W(()=>col('members').doc(k).set({...p,name:v,role:$('#pfR').value.trim().slice(0,8),look:st.look,ci:st.ci,kid:!!($('#pfK')&&$('#pfK').checked)})))toast('프로필을 바꿨어요');
   if(back)openSettings()};
  setTimeout(()=>$('#pfN')&&$('#pfN').select(),50);
 }
@@ -950,7 +1010,7 @@ async function sAct(a,t){
 /* ---------- 화면에 데이터 연결 ---------- */
 function listen(name,q){q.onSnapshot(s=>{const rows=s.docs.map(d=>({...d.data(),id:d.id}));
  if(name==='members'){const m={};for(const r of rows)m[r.id]=r;S.members=m}else S[name]=rows;if(B)render()})}
-for(const n of ['members','quests','clears','taps','todos','fridge','events','products','coupons'])listen(n,DB.collection(n));
+for(const n of ['members','quests','clears','taps','todos','fridge','events','products','coupons','baby','stickers','photos','prefs'])listen(n,DB.collection(n));
 listen('log',DB.collection('log').orderBy('at','desc').limit(40));
 
 /* ---------- 홈 화면에 추가 (설치 파일 없이 아이콘만 만들어요) ---------- */
@@ -1032,9 +1092,336 @@ function demoStart(){
  note('예시 화면이에요. 눌러 봐도 이 화면에서만 잠깐 바뀌고 저장되지 않아요.');
 }
 
+/* ================= 추가 기능 ================= */
+for(const k of ['baby','stickers','photos','prefs'])S[k]=S[k]||[];
+const PF=()=>(S.prefs.find(x=>x.id==='board')||{});
+const isKid=k=>!!(k&&S.members[k]&&S.members[k].kid);
+const ago=ms=>{const m=Math.max(0,Math.floor(ms/60000));return m<1?'방금':m<60?`${m}분`:`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`};
+const hm=ts=>{const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const dayNo=d=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+const hsh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const IMG_OK=u=>typeof u==='string'&&u.length<30000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+
+/* ---------- 담당 순번 돌리기 ---------- */
+function rotWho(q){
+ const n=MEMS.length;if(!n)return 'both';
+ const d=new Date(),p=q.type==='weekly'?Math.floor((dayNo(mon(d))+3)/7):dayNo(d);
+ return MEMS[(p+hsh(q.id))%n];
+}
+
+/* ---------- 홈: 유통기한 임박 · 아기 기록 · 순번 · 인증 사진 ---------- */
+const _renderHome=renderHome;
+renderHome=function(){
+ const orig=S.quests;
+ S.quests=orig.map(q=>q.who==='rot'?{...q,who:rotWho(q),_rot:1}:q);
+ try{_renderHome()}finally{S.quests=orig}
+ for(const q of orig){
+  const row=$(`#quests [data-id="${window.CSS&&CSS.escape?CSS.escape(q.id):q.id}"]`);if(!row)continue;
+  if(q.who==='rot'){const tt=row.querySelector('.tt .pen');if(tt)tt.insertAdjacentHTML('beforebegin','<span class="dw">🔁 순번</span>')}
+  if(S.ordering||(q.type||'daily')==='instant')continue;
+  const c=clr(q);if(!c)continue;
+  const ph=S.photos.find(p=>p.id===c.id),x=row.querySelector('[data-act=delq]');
+  const btn=ph&&IMG_OK(ph.img)?`<button class="pic" data-act="xviewPhoto" data-c="${esc(c.id)}" aria-label="인증 사진 보기"><img src="${esc(ph.img)}" alt=""></button>`:`<button class="x" data-act="xphoto" data-c="${esc(c.id)}" aria-label="인증 사진 올리기">📷</button>`;
+  if(x)x.insertAdjacentHTML('beforebegin',btn);
+ }
+ paintXHome();
+};
+function paintXHome(){
+ const el=$('#xHome');if(!el)return;let h='';
+ if(isKid(S.me))h+=`<div class="card kidban">🧒 <b>${esc(nm(S.me))}</b>의 퀘스트예요. 다 하면 코인으로 상점에서 쿠폰을 살 수 있어요!</div>`;
+ else{
+  const t=pY(today()),soon=S.fridge.filter(i=>i.status==='stock'&&i.exp).map(i=>({i,n:Math.round((pY(i.exp)-t)/864e5)})).filter(x=>x.n<=3).sort((a,b)=>a.n-b.n);
+  if(soon.length)h+=`<button class="card xexp" data-tab="fridge" data-xfs="stock"><b class="j">⏰ 유통기한 임박 ${soon.length}개</b><span class="xchips">${soon.slice(0,6).map(x=>`<span>${esc(x.i.name)} ${ddChip(x.i.exp)}</span>`).join('')}${soon.length>6?`<span>외 ${soon.length-6}개</span>`:''}</span></button>`;
+  if(PF().baby)h+='<div class="card baby" id="babyC"></div>';
+ }
+ el.innerHTML=h;if($('#babyC'))paintBaby();
+}
+
+/* ---------- 아기 기록 (수유 · 기저귀 · 잠) ---------- */
+const SIDE={L:'왼쪽',R:'오른쪽',F:'분유'};
+function paintBaby(){
+ const el=$('#babyC');if(!el)return;
+ const all=[...S.baby].sort((a,b)=>(b.at||0)-(a.at||0)),now=Date.now(),t0=pY(today()).getTime();
+ const feeds=all.filter(r=>r.kind==='feed'),lastF=feeds[0],run=feeds.find(r=>r.side!=='F'&&!r.end&&now-r.at<3*3600e3);
+ const sleep=all.find(r=>r.kind==='sleep'&&!r.end&&now-r.at<16*3600e3);
+ const lastBreast=feeds.find(r=>r.side==='L'||r.side==='R'),next=lastBreast?(lastBreast.side==='L'?'R':'L'):'L';
+ const td=all.filter(r=>r.at>=t0),tf=td.filter(r=>r.kind==='feed'),ml=tf.reduce((s,r)=>s+(Number(r.ml)||0),0),dp=td.filter(r=>r.kind==='diaper').length;
+ const row=r=>{const w=r.kind==='feed'?(r.side==='F'?`🍼 분유 ${Number(r.ml)||0}ml`:`🤱 ${SIDE[r.side]||''} 수유${r.end?` ${Math.max(1,Math.round((r.end-r.at)/60000))}분`:' 중'}`):r.kind==='diaper'?(r.t==='d'?'💩 대변':'💧 소변'):`😴 잠${r.end?` ${ago(r.end-r.at)}`:' 자는 중'}`;
+  return `<div class="row" data-bid="${esc(r.id)}"><span class="date">${hm(r.at)}</span><div class="m"><span class="tt"><span>${w}</span>${whoB(r.by)}</span></div><button class="x" data-act="xbdel" data-b="${esc(r.id)}" aria-label="지우기">✕</button></div>`};
+ el.innerHTML=`<div class="bh"><b class="j">🍼 아기 기록</b><span>오늘 수유 ${tf.length}회${ml?` · 분유 ${ml}ml`:''} · 기저귀 ${dp}회</span></div>
+ <p class="big">${lastF?`마지막 수유 <b>${ago(now-lastF.at)} 전</b> <small>(${hm(lastF.at)} · ${SIDE[lastF.side]||''})</small>`:'아직 수유 기록이 없어요'}</p>
+ ${run?`<div class="live">🤱 ${SIDE[run.side]} 수유 중 · ${ago(now-run.at)} <button class="px sm ok" data-act="xbend" data-b="${esc(run.id)}">끝</button></div>`:''}
+ ${sleep?`<div class="live">😴 자는 중 · ${ago(now-sleep.at)} <button class="px sm ok" data-act="xbend" data-b="${esc(sleep.id)}">깼어요</button></div>`:''}
+ <div class="bb"><button class="px ${next==='L'?'y':''}" data-act="xfeed" data-s="L">🤱 왼쪽</button><button class="px ${next==='R'?'y':''}" data-act="xfeed" data-s="R">🤱 오른쪽</button><button class="px" data-act="xfeed" data-s="F">🍼 분유</button>
+ <button class="px" data-act="xdiaper" data-s="w">💧 소변</button><button class="px" data-act="xdiaper" data-s="d">💩 대변</button>${sleep?'':'<button class="px" data-act="xsleep">😴 잠</button>'}</div>
+ ${lastBreast?`<p class="lab">다음은 ${SIDE[next]} 차례예요.</p>`:''}
+ <details class="bl"><summary>오늘 기록 ${td.length}개</summary><div class="list">${td.length?td.map(row).join(''):'<div class="empty">오늘 기록이 없어요</div>'}</div></details>`;
+}
+async function babyAdd(d){if(!needMe())return false;const r=col('baby').doc();return W(()=>r.set({...d,by:S.me}))}
+
+/* ---------- 계절 점검 · 아이 퀘스트 모음 ---------- */
+const PACKS=[
+ ['spring','🌸 봄',['🌬 에어컨 필터 청소','🧥 겨울옷 세탁·정리','🪟 방충망 점검','🧹 베란다 대청소','🌼 이불 빨래·햇볕에 말리기','😷 공기청정기 필터 확인']],
+ ['summer','🌊 여름',['❄ 에어컨 시험 운전','🦟 모기장·모기약 준비','💧 제습기 물통 청소','🧊 냉장고 대청소','🚿 욕실 곰팡이 청소','🧴 여름 용품 점검']],
+ ['fall','🍂 가을',['🔥 보일러 점검','👕 여름옷 정리','🪟 창문 틈 바람막이','🚰 배수구 청소','🛏 두꺼운 이불 꺼내기','💊 상비약 유통기한 확인']],
+ ['winter','⛄ 겨울',['🚰 수도관 얼지 않게 대비','🔥 보일러 필터 청소','💧 가습기 세척','🚗 타이어·워셔액 점검','🧯 소화기·화재경보기 확인','🎄 연말 대청소']],
+ ['month','📅 매달',['🧺 세탁기 통 세척','🍽 식기세척기 필터 청소','🚽 배수구 클리너 붓기','🔔 화재경보기 시험','🧊 냉동실 정리','🧹 청소기 먼지통 비우기']],
+ ['kid','🧒 아이',[['🧸 장난감 정리',10],['🪥 양치하기',5],['🎒 책가방 챙기기',10],['🥄 수저 놓기',5],['👟 신발 정리',5],['📚 책 읽기',10]]],
+ ['kidshop','🍭 아이 보상',[['🍭','간식 쿠폰',30],['📺','TV·게임 30분',50],['🌙','30분 늦게 자기',80],['💰','용돈 1,000원',100]]]];
+function seasonNow(){const m=new Date().getMonth()+1;return m>=3&&m<=5?'spring':m<=8&&m>=6?'summer':m>=9&&m<=11?'fall':'winter'}
+function openPacks(k){
+ const st=dlgState&&dlgState.pk?dlgState:{pk:k||seasonNow(),off:{},who:(MEMS.find(isKid)||'both')};dlgState=st;
+ const p=PACKS.find(x=>x[0]===st.pk),items=p[2];
+ const lab=st.pk==='kid'?'매일 하는 퀘스트로 넣어요':st.pk==='kidshop'?'상점에 보상 상품으로 넣어요':'할 일 목록에 넣어요 (완료하면 🪙+5)';
+ openD('packs',`<h3>📦 퀘스트 모음</h3><span class="opt" data-xpk>${PACKS.map(([id,t])=>`<button type="button" data-v="${id}" aria-pressed="${st.pk===id}">${t}</button>`).join('')}</span>
+ <p class="lab">${lab}. 빼고 싶은 건 눌러서 끄세요.</p>
+ <div class="list">${items.map((it,i)=>{const t=Array.isArray(it)?(it.length===3?`${it[0]} ${it[1]} · 🪙${it[2]}`:`${it[0]} · +${it[1]} XP`):it;return `<button type="button" class="row xpi" data-i="${i}" aria-pressed="${!st.off[i]}"><span class="chk">✓</span><span class="m"><span class="tt"><span>${esc(t)}</span></span></span></button>`}).join('')}</div>
+ ${st.pk==='kid'?`<label class="lb">담당<span class="opt" data-xpw>${[['both','함께'],...MEMS.map(k=>[k,nm(k)+(isKid(k)?' 🧒':'')])].map(([k,t])=>`<button type="button" data-v="${esc(k)}" aria-pressed="${st.who===k}">${esc(t)}</button>`).join('')}</span></label>`:''}
+ <div class="acts"><button type="button" class="px" data-d="no">닫기</button><button class="px y" data-act="xpackAdd">${items.filter((_,i)=>!st.off[i]).length}개 넣기</button></div>`);
+}
+async function packAdd(){
+ const st=dlgState;if(!st||!st.pk)return;const p=PACKS.find(x=>x[0]===st.pk),sel=p[2].filter((_,i)=>!st.off[i]);if(!sel.length){toast('넣을 것을 골라 주세요');return}
+ closeD();let n=0;const now=Date.now();
+ for(const[i,it]of sel.entries()){let ok;
+  if(st.pk==='kid'){const r=col('quests').doc();ok=await W(()=>r.set({title:it[0],type:'daily',dow:-1,xp:it[1],who:st.who,at:now+i,by:S.me||''}));if(ok)S.order=[...S.order,r.id]}
+  else if(st.pk==='kidshop')ok=await W(()=>col('products').add({emoji:it[0],name:it[1],price:it[2],at:now+i}));
+  else ok=await W(()=>col('todos').add({text:it.slice(0,40),who:'both',done:false,doneBy:'',doneAt:0,at:now+i,by:S.me||''}));
+  if(ok)n++;else break}
+ if(n){ls.set('dul.order.'+(B?B.id:''),JSON.stringify(S.order));toast(`📦 ${n}개를 넣었어요`);log(`${p[1]} 모음 ${n}개 추가`)}
+}
+
+/* ---------- 결산 · 칭찬 스티커 ---------- */
+const STK=[['👍','고마워'],['💖','사랑해'],['🌟','최고야'],['🍀','수고했어'],['💪','힘내'],['🎉','축하해']];
+S.xper=S.xper||'week';
+function periodRange(kind,back){const d=new Date();let a,b;
+ if(kind==='week'){a=mon(d);a.setDate(a.getDate()-7*back);b=new Date(a);b.setDate(b.getDate()+7)}
+ else{a=new Date(d.getFullYear(),d.getMonth()-back,1);b=new Date(d.getFullYear(),d.getMonth()-back+1,1)}
+ return[a.getTime(),b.getTime()]}
+function tally(a,b){const P={},add=(k,pt,what)=>{if(!k||k==='both')return;const p=P[k]||(P[k]={pt:0,n:0,st:0,top:{}});p.pt+=pt;p.n++;if(what)p.top[what]=(p.top[what]||0)+1};
+ for(const c of S.clears)if(c.at>=a&&c.at<b)add(c.by,Number(c.xp)||10,c.title);
+ for(const t of S.taps)if(t.at>=a&&t.at<b)add(t.by,Number(t.xp)||10,t.title);
+ for(const t of S.todos)if(t.done&&t.doneAt>=a&&t.doneAt<b)add(t.doneBy,5,'할 일');
+ for(const s of S.stickers)if(s.at>=a&&s.at<b&&s.to){const p=P[s.to]||(P[s.to]={pt:0,n:0,st:0,top:{}});p.st++}
+ return P}
+function paintXLog(){
+ const el=$('#xLog');if(!el)return;const k=S.xper,[a,b]=periodRange(k,0),[pa,pb]=periodRange(k,1),P=tally(a,b),Q=tally(pa,pb);
+ const ks=MEMS.slice(),max=Math.max(1,...ks.map(m=>(P[m]||{}).pt||0));
+ const best=ks.filter(m=>(P[m]||{}).pt>0).sort((x,y)=>P[y].pt-P[x].pt)[0];
+ const all={};for(const m of ks)for(const[t,n]of Object.entries((P[m]||{}).top||{}))all[t]=(all[t]||0)+n;
+ const topT=Object.entries(all).sort((x,y)=>y[1]-x[1])[0];
+ const sum=ks.reduce((s,m)=>s+((P[m]||{}).n||0),0),psum=ks.reduce((s,m)=>s+((Q[m]||{}).n||0),0);
+ const st=[...S.stickers].sort((x,y)=>(y.at||0)-(x.at||0)).slice(0,8);
+ el.innerHTML=`<div class="sec"><h2>📊 결산</h2><span class="opt" data-xper><button type="button" data-v="week" aria-pressed="${k==='week'}">이번 주</button><button type="button" data-v="month" aria-pressed="${k==='month'}">이번 달</button></span></div>
+ <div class="card xsum">${ks.length?`<p class="big">${best?`👑 MVP <b>${esc(nm(best))}</b>`:'아직 이번 기간 기록이 없어요'}</p>
+ <div class="bars">${ks.map(m=>{const p=P[m]||{pt:0,n:0,st:0};return `<div class="bar ${cls(m)}"><span class="bn">${esc(nm(m))}</span><span class="bt"><i style="width:${Math.round(p.pt/max*100)}%"></i></span><span class="bv">${p.n}회 · ${p.pt}점${p.st?` · 스티커 ${p.st}`:''}</span></div>`}).join('')}</div>
+ <p class="lab">모두 ${sum}번 했어요${psum||sum?` · ${k==='week'?'지난주':'지난달'}보다 ${sum>=psum?'+':''}${sum-psum}번`:''}${topT?` · 가장 많이 한 일: ${esc(topT[0])} ${topT[1]}번`:''}</p>`:'<p class="lab">퀘스트를 깨면 여기에 가족별 결산이 나와요.</p>'}</div>
+ <div class="sec"><h2>💌 칭찬 스티커</h2><button class="px sm y" data-act="xsticker">보내기</button></div>
+ <div class="list">${st.length?st.map(s=>`<div class="row ${cls(s.to)}" data-sid="${esc(s.id)}"><span class="emo">${esc(s.emoji||'👍')}</span><div class="m"><span class="tt"><span>${esc(nm(s.by))} → <b>${esc(nm(s.to))}</b></span></span><span class="ds"><span>${esc(s.msg||'')}</span><span>${md(s.at)}</span></span></div>${s.by===S.me?`<button class="x" data-act="xstdel" data-s="${esc(s.id)}" aria-label="지우기">✕</button>`:''}</div>`).join(''):'<div class="empty">💌 고마운 일이 있으면 스티커를 보내 보세요</div>'}</div>`;
+}
+const _renderLog=renderLog;renderLog=function(){_renderLog();paintXLog()};
+function openSticker(){
+ if(!needMe())return;const others=MEMS.filter(m=>m!==S.me);if(!others.length){toast('먼저 가족을 초대해 주세요');return}
+ const st={to:others[0],e:0};
+ openD('sticker',`<h3>💌 칭찬 스티커</h3><form id="skF" class="form"><label class="lb">누구에게<span class="opt" id="skT"></span></label><label class="lb">스티커<span class="opt" id="skE"></span></label><label class="lb">한마디 (선택)<input id="skM" maxlength="30" placeholder="예: 설거지 고마워"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">보내기</button></div></form>`);
+ const paint=()=>{$('#skT').innerHTML=others.map(k=>`<button type="button" data-v="${esc(k)}" aria-pressed="${st.to===k}">${esc(nm(k))}</button>`).join('');$('#skE').innerHTML=STK.map(([e,t],i)=>`<button type="button" data-v="${i}" aria-pressed="${st.e===i}">${e} ${t}</button>`).join('')};paint();
+ $('#skT').onclick=e=>{const b=e.target.closest('button');if(b){st.to=b.dataset.v;paint()}};
+ $('#skE').onclick=e=>{const b=e.target.closest('button');if(b){st.e=Number(b.dataset.v);paint()}};
+ $('#skF').onsubmit=async e=>{e.preventDefault();const[em,tx]=STK[st.e],msg=$('#skM').value.trim().slice(0,30)||tx;closeD();
+  if(await W(()=>col('stickers').add({to:st.to,by:S.me,emoji:em,msg,at:Date.now()}))){toast(`${em} ${nm(st.to)}에게 보냈어요`);log(`칭찬 스티커 ${em} → ${nm(st.to)}`)}};
+}
+
+/* ---------- 완료 사진 인증 (작게 줄여서 보드에만, 7일 뒤 자동 삭제) ---------- */
+function pickPhoto(cid){
+ const i=document.createElement('input');i.type='file';i.accept='image/*';
+ i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;let img;
+  try{img=await shrink(f)}catch(e){toast('사진을 읽지 못했어요');return}
+  if(!img){toast('사진이 너무 커서 줄이지 못했어요');return}
+  const c=S.clears.find(x=>x.id===cid);if(!c){toast('완료 기록을 찾지 못했어요');return}
+  if(await W(()=>col('photos').doc(cid).set({img,by:S.me||c.by,at:Date.now(),title:c.title||'',questId:c.questId||''}))){toast('📷 인증 사진을 올렸어요. 7일 뒤 저절로 지워져요');log(`인증 사진 · ${c.title||''}`)}};
+ i.click();
+}
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=e=>{URL.revokeObjectURL(u);rej(e)};im.src=u})}
+async function shrink(f){
+ const im=await loadImg(f);
+ for(const[sz,q]of [[360,.6],[320,.5],[280,.45],[240,.4],[200,.35]]){
+  const r=Math.min(1,sz/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*r)),h=Math.max(1,Math.round(im.height*r));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+  const u=cv.toDataURL('image/jpeg',q);if(u.length<15000&&IMG_OK(u))return u}
+ return null;
+}
+function viewPhoto(cid){
+ const p=S.photos.find(x=>x.id===cid);if(!p||!IMG_OK(p.img)){toast('사진이 없어요');return}
+ openD('photo',`<h3>📷 ${esc(p.title||'인증 사진')}</h3><img class="xphoto" src="${esc(p.img)}" alt="${esc(p.title||'')} 인증 사진"><p class="lab">${esc(nm(p.by))} · ${md(p.at)} · 7일 뒤 저절로 지워져요</p><div class="acts"><button class="px red" data-act="xphdel" data-c="${esc(cid)}">사진 지우기</button><button class="px y" data-d="no">닫기</button></div>`);
+}
+
+/* ---------- 오래된 기록 정리 (하루 한 번) ---------- */
+async function cleanup(){
+ if(DEMO||!B||!loaded||!db)return;const k='dul.clean.'+B.id;if(ls.get(k)===today())return;ls.set(k,today());
+ const now=Date.now(),del=(n,id)=>col(n).doc(id).delete().catch(()=>{});
+ for(const r of S.baby)if(now-(r.at||0)>30*864e5)await del('baby',r.id);
+ for(const r of S.photos)if(now-(r.at||0)>7*864e5||!S.clears.some(c=>c.id===r.id))await del('photos',r.id);
+ const st=[...S.stickers].sort((a,b)=>(b.at||0)-(a.at||0));for(const r of st.slice(200))await del('stickers',r.id);
+}
+
+/* ---------- 폰 알림 ---------- */
+function swReg(){if(!('serviceWorker' in navigator))return Promise.resolve(null);
+ return Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),4000))])}
+function pushKind(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&(navigator.maxTouchPoints||0)>1);
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return ios&&!standalone()?'ios-home':ios?'ios-old':'no';
+ return 'ok'}
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pushNow(){
+ if(!B)return null;const reg=await swReg();if(!reg||!reg.pushManager)return null;
+ const sub=await reg.pushManager.getSubscription().catch(()=>null);
+ return sub&&ls.get('dul.push.'+B.id)===sub.endpoint&&Notification.permission==='granted'?sub:null}
+async function paintPush(){
+ const el=$('#pushBox');if(!el)return;const k=pushKind();let h;
+ if(DEMO)h='<p class="lab">예시 화면에서는 알림을 켤 수 없어요.</p>';
+ else if(k==='ios-home')h='<p class="lab">아이폰은 <b>홈 화면에 추가한 앱</b>에서만 알림을 받을 수 있어요(iOS 16.4 이상). 먼저 📲 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어서 여기서 알림을 켜 주세요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px"><button class="px" data-inst>📲 홈 화면에 추가 방법</button></div>';
+ else if(k==='ios-old')h='<p class="lab">이 아이폰은 알림을 받을 수 없어요. 설정 → 일반 → 소프트웨어 업데이트에서 iOS 16.4 이상으로 올려 주세요.</p>';
+ else if(k==='no')h='<p class="lab">이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬이나 삼성 인터넷에서 열어 주세요.</p>';
+ else{const on=await pushNow().catch(()=>null);if(!$('#pushBox'))return;
+  h=on?'<p>🔔 이 폰으로 알림이 와요. 가족이 퀘스트를 깨거나, 장보기·할 일·일정을 넣거나, 쿠폰을 사면 알려 드려요. 내가 한 일은 나에게 오지 않아요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px"><button class="px" data-xpush="test">알림 미리 보기</button><button class="px" data-xpush="off">알림 끄기</button></div>'
+   :Notification.permission==='denied'?'<p class="lab">알림이 막혀 있어요. 폰 설정에서 이 앱(또는 브라우저)의 알림을 허용한 뒤 다시 눌러 주세요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px"><button class="px y" data-xpush="on">🔔 알림 켜기</button></div>'
+   :'<p class="lab">가족이 한 일을 이 폰으로 알려 드려요. 기기마다 따로 켜야 해요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px"><button class="px y" data-xpush="on">🔔 알림 켜기</button></div>'}
+ el.innerHTML=h;
+}
+async function pushOn(){
+ if(DEMO||!sb||!B)return;
+ let perm=Notification.permission;if(perm!=='granted')perm=await Notification.requestPermission();
+ if(perm!=='granted'){toast(perm==='denied'?'알림이 막혀 있어요. 폰 설정에서 알림을 허용해 주세요':'알림을 허용해야 받을 수 있어요');return paintPush()}
+ const reg=await swReg();if(!reg){toast('알림 준비가 덜 됐어요. 앱을 닫았다가 다시 열어 주세요');return}
+ let key;try{key=await rq(sb.rpc('push_public_key'))}catch(e){key=null}
+ if(!key){toast('알림 서버 설정이 아직 안 됐어요');return}
+ const ak=b64u(key);let sub=await reg.pushManager.getSubscription();
+ if(sub){const o=sub.options&&sub.options.applicationServerKey,cur=o?new Uint8Array(o):null;
+  if(!cur||cur.length!==ak.length||cur.some((v,i)=>v!==ak[i])){await sub.unsubscribe().catch(()=>{});sub=null}}
+ try{if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ak});
+  const j=sub.toJSON();await rq(sb.rpc('push_subscribe',{b:B.id,ep:j.endpoint,k_p256dh:j.keys.p256dh,k_auth:j.keys.auth}));
+  ls.set('dul.push.'+B.id,j.endpoint);toast('🔔 이 폰으로 알림이 와요');
+  reg.showNotification('🏡 '+B.name,{body:'알림이 켜졌어요. 가족이 한 일을 이렇게 알려 드려요.',icon:'icon-192.png',tag:'push-on'}).catch(()=>{})}
+ catch(e){toast(/too_many/.test(e.message||'')?'이 보드에 알림 받는 기기가 너무 많아요':'알림을 켜지 못했어요. 잠시 뒤 다시 해 주세요')}
+ paintPush();
+}
+async function pushOff(){
+ if(!B||!sb)return;const reg=await swReg(),sub=reg&&await reg.pushManager.getSubscription().catch(()=>null),ep=ls.get('dul.push.'+B.id)||(sub&&sub.endpoint);
+ try{if(ep)await rq(sb.rpc('push_unsubscribe',{b:B.id,ep}))}catch(e){toast('끄지 못했어요. 인터넷 연결을 확인해 주세요');return}
+ ls.set('dul.push.'+B.id,'');
+ if(sub&&!myBoards().some(x=>x.id!==B.id&&ls.get('dul.push.'+x.id)===sub.endpoint))await sub.unsubscribe().catch(()=>{});
+ toast('🔕 이 폰의 알림을 껐어요');paintPush();
+}
+
+/* ---------- 백업 · 되살리기 ---------- */
+const BK_COLS=['members','quests','clears','taps','todos','fridge','events','products','coupons','log','baby','stickers','prefs'];
+async function backupSave(){
+ if(!B)return;const items={};let n=0;
+ for(const c of BK_COLS){const m=C.get(c);if(!m||!m.size)continue;items[c]={};for(const[id,d]of m){items[c][id]=d;n++}}
+ const txt=JSON.stringify({app:'salim-quest',v:1,board:B.name,savedAt:new Date().toISOString(),items},null,1);
+ const name=`살림퀘스트-백업-${today()}.json`,f=new File([txt],name,{type:'application/json'});
+ if(navigator.canShare&&/Android|iPhone|iPad/.test(navigator.userAgent||'')&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ toast(`💾 기록 ${n}개를 파일로 받았어요`);
+}
+function backupLoad(){
+ if(DEMO){toast('예시 화면이라 되살릴 수 없어요');return}
+ const i=document.createElement('input');i.type='file';i.accept='application/json,.json';
+ i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;if(f.size>5e6){toast('파일이 너무 커요');return}
+  let j;try{j=JSON.parse(await (f.text?f.text():new Promise((r,x)=>{const d=new FileReader();d.onload=()=>r(d.result);d.onerror=x;d.readAsText(f)})))}catch(e){toast('백업 파일을 읽지 못했어요');return}
+  if(!j||j.app!=='salim-quest'||!j.items||typeof j.items!=='object'){toast('살림 퀘스트 백업 파일이 아니에요');return}
+  const rows=[];
+  for(const c of Object.keys(j.items)){if(!BK_COLS.includes(c)||!/^[a-z]{2,20}$/.test(c))continue;const g=j.items[c];if(!g||typeof g!=='object')continue;
+   for(const id of Object.keys(g)){const d=g[id];if(!id||id.length>80||!d||typeof d!=='object'||Array.isArray(d)||JSON.stringify(d).length>18000)continue;rows.push({board_id:B.id,col:c,id,data:d})}}
+  if(!rows.length){toast('되살릴 내용이 없어요');return}if(rows.length>6000){toast('기록이 너무 많아요');return}
+  if(!await ask('백업으로 되살릴까요?',`‘${j.board||''}’ 백업의 기록 ${rows.length}개를 이 보드에 다시 넣어요. 같은 기록은 백업 내용으로 바뀌고, 지금 있는 다른 기록은 그대로 남아요.`,'되살리기',false))return;
+  note('백업을 되살리는 중…');
+  try{for(let k=0;k<rows.length;k+=200)await rq(sb.from('items').upsert(rows.slice(k,k+200)));await loadAll();note('');toast(`📂 기록 ${rows.length}개를 되살렸어요`);log(`백업에서 기록 ${rows.length}개 되살림`)}
+  catch(e){note('');toast(e.code==='unavailable'?'인터넷 연결을 확인해 주세요':'되살리지 못했어요')}};
+ i.click();
+}
+
+/* ---------- 행동 연결 ---------- */
+const _act=act;
+act=async function(a,t,id){
+ switch(a){
+ case 'eaten':{const it=S.fridge.find(i=>i.id===id);if(!it)return;
+  if(await W(()=>col('fridge').doc(id).update({status:'buy',exp:'',qty:1,at:Date.now(),by:S.me||''}))){toast(`🛒 ${it.name} 장보기로 옮겼어요`);log(`${it.name} 다 먹음 → 장보기`)}return}
+ case 'packs':dlgState=null;return openPacks();
+ case 'xpackAdd':return packAdd();
+ case 'xsticker':return openSticker();
+ case 'xstdel':{const s=S.stickers.find(x=>x.id===t.dataset.s);if(!s)return;if(!await ask('스티커를 지울까요?',`${s.emoji||''} ${nm(s.to)}에게 보낸 스티커`,'지우기'))return;await W(()=>col('stickers').doc(s.id).delete());return}
+ case 'xphoto':return needMe()&&pickPhoto(t.dataset.c);
+ case 'xviewPhoto':return viewPhoto(t.dataset.c);
+ case 'xphdel':{const c=t.dataset.c;closeD();if(await W(()=>col('photos').doc(c).delete()))toast('사진을 지웠어요');return}
+ case 'xfeed':{const sd=t.dataset.s,now=Date.now();
+  if(sd==='F'){openD('formula',`<h3>🍼 분유 몇 ml?</h3><form id="mlF" class="form"><span class="opt" id="mlO">${[60,90,120,150,180,200,240].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><input id="mlI" type="number" min="1" max="500" inputmode="numeric" placeholder="직접 적기 (ml)"><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">기록</button></div></form>`);
+   $('#mlO').onclick=e=>{const b=e.target.closest('button');if(b)$('#mlI').value=b.dataset.v};
+   $('#mlF').onsubmit=async e=>{e.preventDefault();const ml=Math.max(1,Math.min(500,parseInt($('#mlI').value,10)||0));if(!parseInt($('#mlI').value,10)){toast('양을 골라 주세요');return}closeD();if(await babyAdd({kind:'feed',side:'F',ml,at:Date.now(),end:Date.now()}))toast(`🍼 분유 ${ml}ml 기록`)};return}
+  const run=S.baby.find(r=>r.kind==='feed'&&r.side!=='F'&&!r.end&&now-r.at<3*3600e3);
+  if(run)await W(()=>col('baby').doc(run.id).update({end:now}));
+  if(await babyAdd({kind:'feed',side:sd,at:now,end:0}))toast(`🤱 ${SIDE[sd]} 수유 시작`);return}
+ case 'xbend':{const r=S.baby.find(x=>x.id===t.dataset.b);if(!r)return;if(await W(()=>col('baby').doc(r.id).update({end:Date.now()})))toast(r.kind==='sleep'?`😴 ${ago(Date.now()-r.at)} 잤어요`:`🤱 ${ago(Date.now()-r.at)} 수유했어요`);return}
+ case 'xdiaper':if(await babyAdd({kind:'diaper',t:t.dataset.s,at:Date.now()}))toast(t.dataset.s==='d'?'💩 대변 기록':'💧 소변 기록');return;
+ case 'xsleep':if(await babyAdd({kind:'sleep',at:Date.now(),end:0}))toast('😴 잠 시작');return;
+ case 'xbdel':{const r=S.baby.find(x=>x.id===t.dataset.b);if(!r)return;if(!await ask('이 기록을 지울까요?',`${hm(r.at)} 기록`,'지우기'))return;await W(()=>col('baby').doc(r.id).delete());return}
+ }
+ return _act(a,t,id);
+};
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-xpk] button,[data-xpw] button,.xpi,[data-xper] button,[data-xpush],[data-xbk],[data-xbaby],[data-xfs]');if(!g)return;
+ if(g.matches('[data-xpk] button')){dlgState.pk=g.dataset.v;dlgState.off={};return openPacks()}
+ if(g.matches('[data-xpw] button')){dlgState.who=g.dataset.v;return openPacks()}
+ if(g.matches('.xpi')){const i=g.dataset.i;dlgState.off[i]=!dlgState.off[i];return openPacks()}
+ if(g.matches('[data-xper] button')){S.xper=g.dataset.v;return paintXLog()}
+ if(g.dataset.xfs){S.fs=g.dataset.xfs;if(S.tab==='fridge')renderFridge();return}
+ if(g.dataset.xpush==='on')return pushOn();
+ if(g.dataset.xpush==='off')return pushOff();
+ if(g.dataset.xpush==='test'){const r=await swReg();if(r)r.showNotification('🏡 '+(B?B.name:'살림 퀘스트'),{body:'토끼님이 ‘🍽 설거지’ 퀘스트를 깼어요 ⚔️ (미리 보기)',icon:'icon-192.png',tag:'push-test'}).catch(()=>toast('알림을 띄우지 못했어요'));return}
+ if(g.dataset.xbk==='save')return backupSave();
+ if(g.dataset.xbk==='load')return backupLoad();
+ if(g.matches('[data-xbaby]')){if(DEMO){toast('예시 화면이라 바꿀 수 없어요');g.checked=!g.checked;return}
+  const on=g.checked,cur=PF();if(await W(()=>col('prefs').doc('board').set({...cur,baby:on})))toast(on?'🍼 홈에 아기 기록 칸을 보여요':'아기 기록 칸을 숨겼어요');}
+});
+
+/* ---------- 아이 모드 · 주기적 갱신 ---------- */
+const KID_TABS=['home','shop','log'];
+const _render=render;
+render=function(){
+ const kid=isKid(S.me);document.body.classList.toggle('kid',kid);
+ if(kid&&!KID_TABS.includes(S.tab)){S.tab='home';for(const b of $$('#tabs button'))b.dataset.tab==='home'?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');for(const p of $$('.pane'))p.hidden=p.id!=='p-home'}
+ if(kid&&S._kidMe!==S.me)S.filter='mine';S._kidMe=kid?S.me:null;
+ _render();
+ if(B&&loaded)cleanup();
+};
+setInterval(()=>{if(B&&S.tab==='home'&&$('#babyC')&&document.visibilityState!=='hidden')paintBaby()},30000);
+
+/* ---------- 예시 화면 데이터 ---------- */
+const _demoStart=demoStart;
+demoStart=function(){
+ _demoStart();
+ const now=Date.now(),[a,b,c]=MEMS,put=(n,id,d)=>cm(n).set(id,d),mins=m=>now-m*60000;
+ cm('members').set(c,{...cm('members').get(c),kid:true});
+ put('prefs','board',{baby:true});
+ put('baby','b1',{kind:'feed',side:'L',at:mins(310),end:mins(295),by:b});
+ put('baby','b2',{kind:'diaper',t:'w',at:mins(240),by:a});
+ put('baby','b3',{kind:'feed',side:'F',ml:120,at:mins(200),end:mins(200),by:a});
+ put('baby','b4',{kind:'sleep',at:mins(180),end:mins(95),by:b});
+ put('baby','b5',{kind:'feed',side:'R',at:mins(75),end:mins(62),by:b});
+ put('baby','b6',{kind:'diaper',t:'d',at:mins(40),by:a});
+ put('stickers','s1',{to:a,by:b,emoji:'👍',msg:'설거지 고마워',at:mins(90)});
+ put('stickers','s2',{to:b,by:a,emoji:'🍀',msg:'새벽 수유 수고했어',at:mins(400)});
+ put('stickers','s3',{to:c,by:b,emoji:'🌟',msg:'강아지 산책 최고야',at:mins(1500)});
+ put('quests','w4',{title:'🛁 욕실 청소',type:'weekly',dow:-1,xp:20,who:'rot',at:9,by:a});
+ put('fridge','f6',{name:'요거트',qty:3,place:'냉장',status:'stock',exp:ymd(new Date()),at:mins(3000),by:b});
+ notify('*');
+};
+
+/* ---------- 오프라인·알림용 서비스 워커 ---------- */
+if(!DEMO&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* ---------- 시작 ---------- */
 if(DEMO){ls.set=()=>{};const t=QS.get('t');S.tab=t&&$('#p-'+t)?t:'home'}
-else{const t=ls.get('dul.tab');if(t&&$('#p-'+t))S.tab=t}
+else{const t=QS.get('t')||ls.get('dul.tab');if(t&&$('#p-'+t))S.tab=t;if(QS.has('t'))try{const j=QS.get('join');history.replaceState(null,'',location.pathname+(j?'?join='+encodeURIComponent(j):''))}catch(e){}}
 paintNQ();setTab(S.tab);
 (async()=>{
  if(DEMO){demoStart();return}
@@ -1052,7 +1439,7 @@ paintNQ();setTab(S.tab);
   gate('join');await doPreview();
   if(!B&&G.view==='join'&&G.msg&&cur&&myBoards().some(x=>x.id===cur))await openBoard(cur); // 바뀐 예전 코드로 열었을 때
   return}
- if(uid&&cur)return openBoard(cur);
+ if((uid||isOff())&&cur)return openBoard(cur);
  gate('home');
 })();
 
