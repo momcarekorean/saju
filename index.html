@@ -1583,6 +1583,28 @@ h1,h2,h3,h4,th{text-wrap:balance}
 .aid-tag.may{border-color:var(--to);background:rgba(184,134,43,.16)}
 .aid-rgw{color:var(--ink-2)}
 /*AID:CSS:END*/
+/*SALIM:CSS:BEGIN*/
+.sq-h{margin:0 0 8px;font-family:"Nanum Myeongjo",serif;font-size:21px;line-height:1.4}
+.sq-lead{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.sq-cta{margin:0 0 22px;padding:16px;border:1px solid var(--rule);border-radius:14px;background:var(--card);text-align:center}
+.sq-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--seal);color:#fff;font-size:17px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(168,50,42,.22)}
+.sq-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sq-sub{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.sq-warn{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--seal);background:var(--paper-2);font-size:13px;line-height:1.6;text-align:left}
+.sq-h3{margin:22px 0 6px;font-size:16.5px}
+.sq-note{margin:0 0 10px;font-size:13px;color:var(--ink-3)}
+.sq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sq-chips button{appearance:none;min-height:38px;padding:0 13px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--ink-2);font:inherit;font-size:13.5px;cursor:pointer}
+.sq-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sq-phone{max-width:380px;margin:0 auto;padding:10px;border-radius:30px;background:var(--ink)}
+.sq-phone iframe{display:block;width:100%;height:640px;border:0;border-radius:22px;background:#FBF2DE}
+.sq-steps{margin:0;padding-left:22px;font-size:14px;line-height:1.75}
+.sq-steps li{margin:0 0 6px}
+.sq-more{margin:16px 0 0;font-size:13px;color:var(--ink-2)}
+.sq-more summary{cursor:pointer}
+.sq-more p{margin:8px 0 0;line-height:1.7}
+@media(max-width:600px){ .sq-h{font-size:19px} .sq-phone iframe{height:600px} }
+/*SALIM:CSS:END*/
 
 </style>
 
@@ -1675,6 +1697,11 @@ h1,h2,h3,h4,th{text-wrap:balance}
   <button type="button" class="tb gx" role="tab" aria-selected="false" data-tab="tab-cc" data-grp="baby">
     <img src="tab-cc.jpg" width="800" height="597" decoding="async"
          alt="어린이집 찾기 — 사는 지역이나 내 위치에서 어린이집의 정원·현원·통학차량·입소대기 아동 수를 찾고, 입소 가점을 계산합니다">
+    <span class="tbnow">지금 보는 중</span>
+  </button>
+  <button type="button" class="tb gx" role="tab" aria-selected="false" data-tab="tab-salim" data-grp="baby">
+    <img src="tab-salim.jpg" width="800" height="597" decoding="async"
+         alt="집안일 퀘스트 앱 받기 — 가족이 함께 쓰는 집안일 게임 앱(살림 퀘스트)의 예시 화면을 보고, 가입 없이 홈 화면에 추가합니다">
     <span class="tbnow">지금 보는 중</span>
   </button>
   <button type="button" class="tb gx" role="tab" aria-selected="false" data-tab="tab-benefit" data-grp="aid">
@@ -3053,6 +3080,35 @@ h1,h2,h3,h4,th{text-wrap:balance}
 <div class="dl-foot" id="dlSrc"></div>
 </div>
 <!--DL:HTML:END-->
+<!--SALIM:HTML:BEGIN-->
+<div id="tab-salim" class="hidden">
+  <h2 class="sq-h">집안일 퀘스트 앱 받기</h2>
+  <p class="sq-lead">가족이 함께 쓰는 8비트 집안일 게임 ‘살림 퀘스트’예요. 설거지·빨래 같은 퀘스트를 끝내면 경험치와 코인이 쌓이고, 코인으로 ‘어깨 마사지 15분’ 같은 가족 쿠폰을 사요. 달력·냉장고·할 일도 가족 최대 6명이 같이 봐요.</p>
+  <div class="sq-cta">
+    <a class="sq-btn" href="salim/?install=1">📲 앱 받기 (무료)</a>
+    <p class="sq-sub">설치 파일(APK)을 내려받지 않아요. 홈 화면에 아이콘을 만들어 앱처럼 바로 열려요. 가입·이메일·전화번호도 필요 없어요.</p>
+    <p class="sq-warn" id="sqInapp" hidden>지금은 카카오톡·네이버 같은 앱 안에서 열려 있어요. 메뉴의 <b>다른 브라우저로 열기</b>로 크롬(안드로이드)이나 사파리(아이폰)에서 연 다음 앱 받기를 눌러 주세요. 앱 안 화면에서는 홈 화면에 추가할 수 없어요.</p>
+  </div>
+  <h3 class="sq-h3">예시 화면</h3>
+  <p class="sq-note">예시 가족 보드예요. 눌러 봐도 저장되지 않아요.</p>
+  <div class="sq-chips" id="sqChips" role="group" aria-label="예시 화면 고르기">
+    <button type="button" data-sq="home" aria-pressed="true">🏠 퀘스트</button>
+    <button type="button" data-sq="cal" aria-pressed="false">📅 달력</button>
+    <button type="button" data-sq="fridge" aria-pressed="false">🧊 냉장고</button>
+    <button type="button" data-sq="shop" aria-pressed="false">🛍 상점</button>
+    <button type="button" data-sq="todo" aria-pressed="false">✅ 할 일</button>
+    <button type="button" data-sq="log" aria-pressed="false">📜 활동</button>
+  </div>
+  <div class="sq-phone"><iframe id="sqFrame" title="살림 퀘스트 예시 화면"></iframe></div>
+  <h3 class="sq-h3">이렇게 시작해요</h3>
+  <ol class="sq-steps">
+    <li>위의 <b>앱 받기</b>를 누르면 앱이 열리고 홈 화면에 추가하는 방법이 나와요. 안드로이드 크롬은 <b>바로 설치</b> 버튼, 아이폰은 사파리의 <b>공유 → 홈 화면에 추가</b>예요.</li>
+    <li>홈 화면에 생긴 🏡 아이콘으로 열어서 <b>새 가족 보드 만들기</b>를 눌러요. 별명만 적으면 돼요.</li>
+    <li>⚙ 설정의 <b>초대 링크 보내기</b>로 가족에게 링크를 보내요. 받은 가족도 링크를 열고 홈 화면에 추가하면 같이 쓸 수 있어요.</li>
+  </ol>
+  <details class="sq-more"><summary>저장되는 정보</summary><p>가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 가족이 적은 별명·퀘스트·일정·메모·장보기 목록만 저장돼요. 실명이나 연락처는 적지 말아 주세요. 보드 주인은 설정에서 보드를 완전히 지울 수 있어요.</p></details>
+</div>
+<!--SALIM:HTML:END-->
 <div id="tab-rank" class="hidden">
 <div class="card">
   <h2>용품별 순위</h2>
@@ -4639,7 +4695,7 @@ document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>{
     const on=(x===b); x.classList.toggle("on",on); x.setAttribute("aria-selected",on?"true":"false");
   });
   tgShow(b.dataset.grp);
-  ["tab-saju","tab-pick","tab-growth","tab-week","tab-check","tab-rank","tab-jp","tab-bf","tab-benefit","tab-cosm","tab-er","tab-cc","tab-dl","tab-aid"].forEach(id=>{
+  ["tab-saju","tab-pick","tab-growth","tab-week","tab-check","tab-rank","tab-jp","tab-bf","tab-benefit","tab-cosm","tab-er","tab-cc","tab-dl","tab-aid","tab-salim"].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.classList.toggle("hidden", id!==b.dataset.tab);
   });
@@ -4656,6 +4712,7 @@ document.querySelectorAll(".tb").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.tab==="tab-er" && typeof erOnOpen==="function") erOnOpen();
   if(b.dataset.tab==="tab-cc" && typeof ccOnOpen==="function") ccOnOpen();
   if(b.dataset.tab==="tab-dl" && typeof dlOnOpen==="function") dlOnOpen();
+  if(b.dataset.tab==="tab-salim" && typeof salimOnOpen==="function") salimOnOpen();
 }));
 document.querySelectorAll(".tgb").forEach(b=>b.addEventListener("click",()=>{
   const cur=document.querySelector(".tb.on");
@@ -7668,6 +7725,26 @@ function aidView(st){
   if(INIT_TAB==="aid"){ const b=document.querySelector('.tb[data-tab="tab-aid"]'); if(b){ b.click(); window.scrollTo(0,0); } }
 })();
 /*AID:JS:END*/
+/*SALIM:JS:BEGIN*/
+// 집안일 퀘스트(살림 퀘스트) 앱 받기: 예시 화면은 salim/?demo=1 을 탭을 열 때 처음 불러온다(서버 연결·저장 없음).
+(function(){
+  const fr=document.getElementById("sqFrame"), chips=document.getElementById("sqChips");
+  if(!fr||!chips) return;
+  let cur="";
+  function show(t){
+    if(t===cur) return; cur=t;
+    fr.src="salim/?demo=1&t="+encodeURIComponent(t);
+    chips.querySelectorAll("button[data-sq]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sq===t?"true":"false"));
+  }
+  chips.addEventListener("click",e=>{ const b=e.target.closest("button[data-sq]"); if(b) show(b.dataset.sq); });
+  window.salimOnOpen=function(){
+    if(!cur) show("home");
+    try{ document.getElementById("sqInapp").hidden=!(typeof pwaKind==="function"&&pwaKind(navigator.userAgent,{})==="inapp"); }catch(e){}
+  };
+  if(INIT_TAB==="salim"){ const b=document.querySelector('.tb[data-tab="tab-salim"]'); if(b){ b.click(); window.scrollTo(0,0); } }
+  window.addEventListener("load",()=>{ if(cur) window.salimOnOpen(); });   // 안내 판단 함수(pwaKind)가 아래 스크립트에 있어서 다 읽은 뒤 한 번 더
+})();
+/*SALIM:JS:END*/
 // 블로그 글에서 ?tab=pick 으로 들어오면 택일 탭을 바로 연다
 (function(){
   if(INIT_TAB!=="pick") return;

@@ -700,6 +700,7 @@ $('#tF').addEventListener('submit',async e=>{
 
 /* ---------- 서버(Supabase) 연결: 보드 데이터를 기기 메모리에 두고 실시간으로 맞춰요 ---------- */
 const CFG=window.SALIM_CONFIG||{};
+const QS=new URLSearchParams(location.search),DEMO=QS.has('demo'); // demo: 예시 화면(서버 연결·저장 없음)
 let sb=null,chan=null,wasSub=false,loaded=false,B=null;
 const C=new Map(),LSN=new Set(),dirty=new Set();let ntT=null;
 const cm=n=>{if(!C.has(n))C.set(n,new Map());return C.get(n)};
@@ -724,11 +725,11 @@ function query(n,w=[],o=null,l=0){
 function ref(n,id){
  const undo=(m,prev)=>{prev?m.set(id,prev):m.delete(id);notify(n)};
  return{id,
-  async set(d){const m=cm(n),prev=m.get(id);m.set(id,{...d});notify(n);
+  async set(d){const m=cm(n),prev=m.get(id);m.set(id,{...d});notify(n);if(DEMO)return;
    try{await rq(sb.from('items').upsert({board_id:B.id,col:n,id,data:d}))}catch(e){undo(m,prev);throw e}},
-  async update(p){const m=cm(n),prev=m.get(id);if(prev){m.set(id,{...prev,...p});notify(n)}
+  async update(p){const m=cm(n),prev=m.get(id);if(prev){m.set(id,{...prev,...p});notify(n)}if(DEMO)return;
    try{const ok=await rq(sb.rpc('patch_item',{b:B.id,c:n,i:id,p}));if(!ok){const e=new Error('not_found');e.code='not_found';throw e}}catch(e){if(prev)undo(m,prev);throw e}},
-  async delete(){const m=cm(n),prev=m.get(id);m.delete(id);notify(n);
+  async delete(){const m=cm(n),prev=m.get(id);m.delete(id);notify(n);if(DEMO)return;
    try{await rq(sb.from('items').delete().match({board_id:B.id,col:n,id}))}catch(e){if(prev)undo(m,prev);throw e}}};
 }
 const DB={collection:n=>Object.assign(query(n),{doc:id=>ref(n,id||rid()),add:async d=>{const r=ref(n,rid());await r.set(d);return r}})};
@@ -760,7 +761,7 @@ function subscribe(){
   .subscribe(st=>{if(st==='SUBSCRIBED'){if(wasSub)refreshAll();wasSub=true}});
 }
 let rfT=0;
-async function refreshAll(){if(!B||Date.now()-rfT<1500)return;rfT=Date.now();try{if(await loadMeta())await loadAll();note('')}catch(e){if(e.code==='unavailable')note('인터넷 연결을 확인해 주세요. 연결되면 다시 맞춰요.')}}
+async function refreshAll(){if(DEMO||!B||Date.now()-rfT<1500)return;rfT=Date.now();try{if(await loadMeta())await loadAll();note('')}catch(e){if(e.code==='unavailable')note('인터넷 연결을 확인해 주세요. 연결되면 다시 맞춰요.')}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshAll()});
 window.addEventListener('online',()=>refreshAll());
 
@@ -805,7 +806,7 @@ function paintGate(){
  if(!sb)h+=`<p class="note">이 사이트의 config.js에 서버 주소와 키가 아직 없어요. 사이트 관리자에게 알려 주세요.</p>`;
  else if(v==='home'){
   h+=`<p>가입 없이 쓰는 가족 집안일 게임이에요. 보드 하나에 가족 최대 6명이 함께 기록해요.</p>
-  <div class="gbtn"><button class="px y" data-g="create">＋ 새 가족 보드 만들기</button><button class="px" data-g="join">🔑 초대 코드로 들어가기</button></div>
+  <div class="gbtn"><button class="px y" data-g="create">＋ 새 가족 보드 만들기</button><button class="px" data-g="join">🔑 초대 코드로 들어가기</button>${standalone()?'':'<button class="px" data-inst>📲 홈 화면에 추가</button>'}</div>
   ${saved.length?`<div class="grp"><b>이 기기의 보드</b></div><div class="list">${saved.map(x=>`<div class="row"><div class="m"><span class="tt"><span>${esc(x.name||'보드')}</span></span></div><button class="px sm y" data-g="open" data-b="${esc(x.id)}">열기</button></div>`).join('')}</div>`:''}
   <p class="hint">${PRIV}</p>`;
  }else if(v==='create'){
@@ -901,10 +902,10 @@ function paintSettings(){
   <div class="acts" style="justify-content:flex-start;margin-top:4px">${MEMS.length<6?'<button class="px y" data-act="shareLink">초대 링크 보내기</button><button class="px" data-act="copyLink">링크 복사</button>':'<span class="lab">6명이 꽉 찼어요</span>'}${own?'<button class="px" data-act="newCode">코드 새로 만들기</button>':''}</div>
   <p class="lab">링크나 코드를 아는 사람은 누구나 들어올 수 있어요. 가족에게만 보내 주세요.${own?' 코드를 새로 만들면 예전 링크는 더 이상 안 통해요.':''}</p></div>
  <div class="grp"><b>구성원</b></div><div class="list">${MEMS.map(k=>`<div class="row ${cls(k)}" data-k="${esc(k)}">${face2(k)}<div class="m"><span class="tt"><span>${esc(nm(k))}</span>${role(k)?`<span class="dw">${esc(role(k))}</span>`:''}${k===B.my?'<span class="dw today">이 기기</span>':''}${k===B.owner?'<span class="dw">👑 주인</span>':''}</span></div><button class="x" data-act="rename" data-k="${esc(k)}" aria-label="${esc(nm(k))} 프로필 수정">✎</button>${own&&k!==B.my?`<button class="px sm" data-act="kick" data-k="${esc(k)}">내보내기</button>`:''}</div>`).join('')}</div>
- <div class="acts" style="justify-content:flex-start"><button class="px" data-act="switchB">다른 보드</button><button class="px" data-act="leave">이 기기에서 나가기</button>${own?'<button class="px red" data-act="delBoard">보드 완전히 지우기</button>':''}</div>
+ <div class="acts" style="justify-content:flex-start">${!DEMO&&!standalone()?'<button class="px" data-inst>📲 홈 화면에 추가</button>':''}<button class="px" data-act="switchB">다른 보드</button><button class="px" data-act="leave">이 기기에서 나가기</button>${own?'<button class="px red" data-act="delBoard">보드 완전히 지우기</button>':''}</div>
  <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록만 저장돼요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
  <div class="acts"><button class="px y" data-d="no">닫기</button></div>`;
- $('#bnF').onsubmit=async e=>{e.preventDefault();const v=$('#bnI').value.trim().slice(0,20);if(!v)return;
+ $('#bnF').onsubmit=async e=>{e.preventDefault();if(DEMO){toast('예시 화면이라 바꿀 수 없어요');return}const v=$('#bnI').value.trim().slice(0,20);if(!v)return;
   try{await rq(sb.from('boards').update({name:v}).eq('id',B.id));B.name=v;saveBoard();render();toast('보드 이름을 바꿨어요')}catch(x){toast('저장하지 못했어요')}};
 }
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();const ok=document.execCommand('copy');i.remove();return ok}catch(e2){return false}}}
@@ -927,6 +928,7 @@ function editProfile(k){
 }
 function openSettings(){dlgState=null;openD('settings','');paintSettings()}
 async function sAct(a,t){
+ if(DEMO&&a!=='settings'&&a!=='invite'){toast('예시 화면이라 바꿀 수 없어요');return}
  const k=t.dataset.k;
  switch(a){
  case 'settings':case 'invite':return openSettings();
@@ -951,10 +953,93 @@ function listen(name,q){q.onSnapshot(s=>{const rows=s.docs.map(d=>({...d.data(),
 for(const n of ['members','quests','clears','taps','todos','fridge','events','products','coupons'])listen(n,DB.collection(n));
 listen('log',DB.collection('log').orderBy('at','desc').limit(40));
 
+/* ---------- 홈 화면에 추가 (설치 파일 없이 아이콘만 만들어요) ---------- */
+function standalone(){try{return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}}
+let bip=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(dlgKind==='install')paintInstall()});
+window.addEventListener('appinstalled',()=>{bip=null;if(dlgKind==='install')closeD(false);toast('🏡 홈 화면에 살림 퀘스트를 추가했어요')});
+function instKind(){
+ const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1),an=/Android/.test(ua);
+ if(!ios&&!an)return 'desktop';
+ if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua))return 'inapp';
+ if(ios)return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)?'ios-other':'ios-safari';
+ if(/SamsungBrowser/.test(ua))return 'android-samsung';
+ return 'android';
+}
+let instOS=null;
+const INST={
+ android:['오른쪽 위의 <b>⋮</b>(점 세 개) 메뉴를 눌러요.','<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요.','<b>설치</b>(또는 <b>추가</b>)를 누르면 홈 화면에 🏡 아이콘이 생겨요.'],
+ 'android-samsung':['아래쪽 <b>≡</b> 메뉴를 눌러요.','<b>현재 페이지 추가</b> → <b>홈 화면</b>을 골라요.','<b>추가</b>를 누르면 홈 화면에 🏡 아이콘이 생겨요.'],
+ 'ios-safari':['화면 아래의 <b>공유 버튼</b>(네모에서 화살표가 위로 나가는 모양)을 눌러요. 안 보이면 <b>⋯</b>를 눌러 <b>공유</b>를 찾아요.','목록을 위로 올려 <b>홈 화면에 추가</b>를 눌러요.','오른쪽 위 <b>추가</b>를 누르면 끝이에요.'],
+ 'ios-other':['이 주소를 <b>사파리(Safari)</b>에서 열어요. 아이폰은 사파리에서만 추가할 수 있는 경우가 많아요.','사파리 아래의 <b>공유 버튼</b> → <b>홈 화면에 추가</b>를 눌러요.','오른쪽 위 <b>추가</b>를 누르면 끝이에요.'],
+ inapp:['지금은 카카오톡 같은 앱 안의 화면이라 바로 추가할 수 없어요.','오른쪽 위나 아래의 <b>메뉴(⋮ 또는 ⋯)</b>에서 <b>다른 브라우저로 열기</b>를 눌러요.','안드로이드는 크롬, 아이폰은 사파리에서 열고 다시 <b>📲 홈 화면에 추가</b>를 눌러요.']
+};
+function paintInstall(){
+ const k=instKind(),os=instOS||(k.indexOf('ios')===0?'ios':k==='desktop'?'android':'android'),
+  key=k==='inapp'?'inapp':os==='ios'?(k==='ios-other'?'ios-other':'ios-safari'):(k==='android-samsung'?'android-samsung':'android');
+ const steps=INST[key];
+ $('#dlgB').innerHTML=`<h3>📲 홈 화면에 추가</h3>
+ <p>설치 파일을 내려받는 게 아니라, 홈 화면에 아이콘을 만들어 앱처럼 바로 열리게 해요. 가입도 필요 없어요.</p>
+ ${bip&&os==='android'?'<div class="acts" style="justify-content:flex-start"><button class="px y" data-inst-go>바로 설치</button></div><p class="lab">버튼이 안 되면 아래 순서대로 해 주세요.</p>':''}
+ <span class="opt" data-inst-os><button type="button" data-v="android" aria-pressed="${os==='android'}">안드로이드</button><button type="button" data-v="ios" aria-pressed="${os==='ios'}">아이폰</button></span>
+ <ol style="margin:10px 0 0;padding-left:22px;line-height:1.65">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+ ${os==='ios'?'<p class="lab">아이폰은 홈 화면 아이콘으로 연 앱이 사파리와 기록을 따로 가져요. 추가한 뒤에는 홈 화면 아이콘으로 열어서 시작해 주세요. 사파리에서 쓰던 보드는 초대 코드로 들어가 ‘나예요’를 고르면 이어서 쓸 수 있어요.</p>':''}
+ ${k==='desktop'?'<p class="lab">컴퓨터에서는 폰으로 이 주소를 열어 주세요.</p>':''}
+ <div class="acts"><button class="px y" data-d="no">닫기</button></div>`;
+}
+function openInstall(){instOS=null;openD('install','');paintInstall()}
+document.addEventListener('click',async e=>{
+ if(e.target.closest('[data-inst]')){e.preventDefault();openInstall();return}
+ const o=e.target.closest('[data-inst-os] button');if(o){instOS=o.dataset.v;paintInstall();return}
+ if(e.target.closest('[data-inst-go]')&&bip){const p=bip;bip=null;try{await p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted')closeD(false);else paintInstall()}catch(x){paintInstall()}}
+});
+
+/* ---------- 예시 화면 (?demo): 서버 없이 이 화면 안에서만 움직여요 ---------- */
+function demoStart(){
+ const now=Date.now(),day=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)},
+  at=(n,h,m)=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,m||0,0,0);return Math.min(d.getTime(),now-60000*(1+Math.abs(n)))};
+ const a='kdemoaaa1',b='kdemobbb2',c='kdemoccc3',put=(n,id,d)=>cm(n).set(id,d);
+ C.clear();
+ put('members',a,{name:'곰돌이',role:'아빠',look:'b',ci:1,at:1});
+ put('members',b,{name:'토끼',role:'엄마',look:'a',ci:0,at:2});
+ put('members',c,{name:'콩이',role:'딸',look:'a',ci:2,at:3});
+ DEF_Q.forEach(([id,title,type,xp],i)=>put('quests',id,{title,type,dow:-1,xp,who:'both',at:i,by:''}));
+ put('quests','d4',{title:'🐶 강아지 산책',type:'daily',dow:-1,xp:15,who:c,at:7,by:b});
+ put('quests','w3',{title:'🧹 청소기 돌리기',type:'weekly',dow:-1,xp:20,who:'both',at:8,by:a});
+ DEF_P.forEach(([id,emoji,name,price],i)=>put('products',id,{emoji,name,price,at:i+1}));
+ const who=[a,b,b,a,c,b,a],qs=[['d1',10,'🍽 설거지'],['d2',10,'🧺 빨래 개기'],['d3',10,'🗑 쓰레기 버리기'],['d4',15,'🐶 강아지 산책']];
+ for(let n=-6;n<=0;n++)qs.forEach(([q,xp,title],i)=>{if(n===0&&i!==0&&i!==3)return;if((n+i)%3===2&&n<0)return;
+  const by=q==='d4'?c:who[(n+6+i)%7],dd=day(n);put('clears',q+'__'+dd,{questId:q,title,by,xp,at:at(n,8+i*3),day:dd,period:dd})});
+ put('clears','w1__'+wkey(),{questId:'w1',title:'♻ 분리수거',by:a,xp:20,at:at(-1,20),day:day(-1),period:wkey()});
+ [[0,b,9],[0,b,13],[0,a,7],[-1,b,10],[-1,a,22],[-2,b,15]].forEach(([n,by,h],i)=>put('taps','t'+i,{questId:'i1',title:'🍼 기저귀 갈기',by,xp:15,at:at(n,h),day:day(n)}));
+ put('todos','o1',{text:'택배 반품 접수하기',who:a,done:false,doneBy:'',doneAt:0,at:at(-1,9),by:b});
+ put('todos','o2',{text:'어린이집 준비물 챙기기',who:'both',done:true,doneBy:b,doneAt:at(0,8),at:at(-1,21),by:b});
+ put('todos','o3',{text:'세탁소 겨울 코트 찾기',who:b,done:false,doneBy:'',doneAt:0,at:at(0,7),by:a});
+ put('fridge','f1',{name:'우유',qty:2,place:'냉장',status:'buy',exp:'',at:at(-1,18),by:b});
+ put('fridge','f2',{name:'계란 한 판',qty:1,place:'냉장',status:'buy',exp:'',at:at(0,7),by:a});
+ put('fridge','f3',{name:'두부',qty:1,place:'냉장',status:'stock',exp:day(2),at:at(-3,19),by:b});
+ put('fridge','f4',{name:'시금치',qty:1,place:'냉장',status:'stock',exp:day(5),at:at(-2,19),by:a});
+ put('fridge','f5',{name:'닭가슴살',qty:4,place:'냉동',status:'stock',exp:day(40),at:at(-5,19),by:b});
+ put('events','e1',{title:'아이 예방접종',who:'both',time:'10:30',memo:'',repeat:'none',date:day(3),at:1,by:b});
+ put('events','e2',{title:'재활용 내놓는 날',who:a,time:'',memo:'',repeat:'weekly',date:day(-5),at:2,by:a});
+ put('events','e3',{title:'결혼기념일',who:'both',time:'',memo:'',repeat:'yearly',date:day(12),at:3,by:a});
+ put('events','e4',{title:'콩이 피아노 학원',who:c,time:'16:00',memo:'',repeat:'none',date:day(1),at:4,by:b});
+ put('coupons','u1',{emoji:'☕',name:'커피·디저트 쏘기',price:80,by:b,at:at(-1,21),used:false,usedAt:0,usedBy:''});
+ [[at(0,13),b,'🍼 기저귀 갈기 +1회 · +15 XP · +15 🪙'],[at(0,8),b,'할 일 완료 · 어린이집 준비물 챙기기'],[at(0,8,30),a,'🍽 설거지 완료 · +10 XP · +10 🪙'],[at(-1,21),b,'🎟 커피·디저트 쏘기 쿠폰 구매 · -80 🪙'],[at(-1,20),a,'♻ 분리수거 완료 · +20 XP · +20 🪙']]
+  .forEach(([t,by,text],i)=>put('log','l'+i,{at:t,by,text}));
+ B={id:'demo',name:'우리 집',code:'DEMO2026',owner:a,my:a};MEMS=[a,b,c];S.me=a;
+ db=DB;loaded=true;notify('*');gate(null);
+ note('예시 화면이에요. 눌러 봐도 이 화면에서만 잠깐 바뀌고 저장되지 않아요.');
+}
+
 /* ---------- 시작 ---------- */
-{const t=ls.get('dul.tab');if(t&&$('#p-'+t))S.tab=t}
+if(DEMO){ls.set=()=>{};const t=QS.get('t');S.tab=t&&$('#p-'+t)?t:'home'}
+else{const t=ls.get('dul.tab');if(t&&$('#p-'+t))S.tab=t}
 paintNQ();setTab(S.tab);
 (async()=>{
+ if(DEMO){demoStart();return}
+ if(QS.has('install')){try{const j=QS.get('join');history.replaceState(null,'',location.pathname+(j?'?join='+encodeURIComponent(j):''))}catch(e){}
+  if(!standalone())setTimeout(()=>{if(!dlg.open)openInstall()},700)}
  const url=CFG.SUPABASE_URL,key=CFG.SUPABASE_ANON_KEY;
  if(url&&key&&!/YOUR|여기에/.test(url+key)&&window.supabase){
   sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'dul.auth'}});
