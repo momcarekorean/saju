@@ -358,7 +358,7 @@ function house(total,lit){
 }
 
 let toT;
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(t,ms){const e=$('#toast'),d=$('#dlg');(d&&d.open?d:document.body).appendChild(e);e.textContent=t;e.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>e.classList.remove('on'),ms||1800)}
 const note=t=>$('#note').textContent=t||'';
 
 /* ---------- ledger: XP / coins replayed in time order ---------- */
@@ -1318,11 +1318,11 @@ async function pushOn(){
 }
 /* 알림 미리 보기: 이 폰에 예시 알림을 띄우고, 띄웠는지 못 띄웠는지 꼭 알려 줘요 */
 async function pushTest(){
- if(!('Notification' in window)||Notification.permission!=='granted'){toast('알림이 꺼져 있어요. 🔔 알림 켜기를 다시 눌러 주세요');return paintPush()}
+ if(!('Notification' in window)||Notification.permission!=='granted'){toast('알림이 꺼져 있어요. 🔔 알림 켜기를 다시 눌러 주세요',4000);return paintPush()}
  const r=await swReg();if(!r){toast('알림 준비가 덜 됐어요. 앱을 닫았다가 다시 열어 주세요');return}
  try{await r.showNotification('🏡 '+(B?B.name:'살림 퀘스트'),{body:'토끼님이 ‘🍽 설거지’ 퀘스트를 깼어요 ⚔️ (미리 보기)',icon:'icon-192.png',badge:'icon-192.png',tag:'push-test-'+Date.now(),vibrate:[120,60,120],data:{url:'./'}});
-  toast('🔔 미리 보기 알림을 띄웠어요. 안 보이면 화면 위에서 아래로 내려 알림 창을 봐 주세요')}
- catch(e){toast('알림을 띄우지 못했어요. 폰 설정에서 이 앱의 알림이 켜져 있는지 봐 주세요')}
+  toast('🔔 미리 보기 알림을 띄웠어요. 안 보이면 화면 위에서 아래로 내려 알림 창을 봐 주세요',5000)}
+ catch(e){toast('알림을 띄우지 못했어요. 폰 설정에서 이 앱의 알림이 켜져 있는지 봐 주세요',5000)}
 }
 async function pushOff(){
  if(!B||!sb)return;const reg=await swReg(),sub=reg&&await reg.pushManager.getSubscription().catch(()=>null),ep=ls.get('dul.push.'+B.id)||(sub&&sub.endpoint);
