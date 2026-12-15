@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "살림 퀘스트",
+  "short_name": "살림 퀘스트",
+  "description": "가입 없이 가족이 함께 쓰는 8비트 집안일 게임",
+  "lang": "ko",
+  "display": "standalone",
+  "scope": "./",
+  "background_color": "#FBF2DE",
+  "theme_color": "#FBF2DE",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
