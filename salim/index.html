@@ -869,11 +869,11 @@ function paintGate(){
   <label class="lb">보드 이름<input id="gB" maxlength="20" placeholder="예: 우리 집" value="우리 집"></label>
   <label class="lb">내 별명<input id="gN" maxlength="12" placeholder="예: 보석" required></label>${roleField()}
   <label class="lb">캐릭터${lookPick()}</label>
-  <div class="acts"><button type="button" class="px" data-g="home">뒤로</button><button class="px y" ${G.busy?'disabled':''}>만들기</button></div></form><p class="hint">${PRIV}</p>`;
+  <div class="acts"><button type="button" class="px" data-g="home">뒤로</button><button class="px y">만들기</button></div></form><p class="hint">${PRIV}</p>`;
  }else if(v==='join'){
   h+=`<form id="gC" class="form" autocomplete="off"><h3>초대 코드로 들어가기</h3>
   <label class="lb">초대 코드 8자리<input id="gK" maxlength="12" placeholder="ABCD-EFGH" value="${esc(fmtCode(G.code))}" autocapitalize="characters" required></label>
-  <div class="acts"><button type="button" class="px" data-g="home">뒤로</button><button class="px y" ${G.busy?'disabled':''}>확인</button></div></form>`;
+  <div class="acts"><button type="button" class="px" data-g="home">뒤로</button><button class="px y">확인</button></div></form>`;
  }else if(v==='pick'){
   const p=G.pv,full=p.count>=6;
   h+=`<h3>‘${esc(p.name)}’ 보드 · ${p.count}/6명</h3>
@@ -881,7 +881,7 @@ function paintGate(){
   ${full?'<p class="note">가족 6명이 꽉 찼어요. 보드 주인에게 자리를 비워 달라고 해 주세요.</p>':`<form id="gJ" class="form" autocomplete="off" style="margin-top:14px"><div class="grp"><b>새 구성원으로 들어가기</b></div>
   <label class="lb">내 별명<input id="gN" maxlength="12" placeholder="예: 보석" required></label>${roleField()}
   <label class="lb">캐릭터${lookPick()}</label>
-  <div class="acts"><button class="px y" ${G.busy?'disabled':''}>들어가기</button></div></form>`}
+  <div class="acts"><button class="px y">들어가기</button></div></form>`}
   <div class="acts"><button type="button" class="px" data-g="join">뒤로</button></div><p class="hint">${PRIV}</p>`;
  }
  g.innerHTML=h;
@@ -901,7 +901,10 @@ function gErr(e){
  if(c==='unavailable')return '인터넷 연결을 확인해 주세요.';
  return '잠시 뒤 다시 해 주세요.';
 }
-async function busy(fn){if(G.busy)return;G.busy=true;try{await fn()}catch(e){G.busy=false;G.msg=gErr(e);paintGate();return}G.busy=false}
+async function busy(fn){if(G.busy)return;G.busy=true;
+ for(const b of $$('#gate form .px.y'))b.disabled=true;
+ try{await fn()}catch(e){G.busy=false;G.msg=gErr(e);paintGate();try{window.scrollTo(0,0)}catch(x){}return}
+ finally{G.busy=false;for(const b of $$('#gate button[disabled]'))b.disabled=false}}
 const DEF_Q=[['d1','🍽 설거지','daily',10],['d2','🧺 빨래 개기','daily',10],['d3','🗑 쓰레기 버리기','daily',10],['w1','♻ 분리수거','weekly',20],['w2','🚽 화장실 청소','weekly',20],['i1','🍼 기저귀 갈기','instant',15]];
 const DEF_P=[['s1','💆','어깨 마사지 15분',50],['s2','☕','커피·디저트 쏘기',80],['s3','🎟','집안일 1회 패스권',100],['s4','⏰','혼자 자유시간 1시간',150],['s5','🍗','야식/치킨 쏘기',200]];
 function doCreate(){return busy(async()=>{
