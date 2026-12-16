@@ -968,7 +968,7 @@ function paintSettings(){
   <p class="lab">링크나 코드를 아는 사람은 누구나 들어올 수 있어요. 가족에게만 보내 주세요.${own?' 코드를 새로 만들면 예전 링크는 더 이상 안 통해요.':''}</p></div>
  <div class="grp"><b>구성원</b></div><div class="list">${MEMS.map(k=>`<div class="row ${cls(k)}" data-k="${esc(k)}">${face2(k)}<div class="m"><span class="tt"><span>${esc(nm(k))}</span>${role(k)?`<span class="dw">${esc(role(k))}</span>`:''}${k===B.my?'<span class="dw today">이 기기</span>':''}${k===B.owner?'<span class="dw">👑 주인</span>':''}</span></div><button class="x" data-act="rename" data-k="${esc(k)}" aria-label="${esc(nm(k))} 프로필 수정">✎</button>${own&&k!==B.my?`<button class="px sm" data-act="kick" data-k="${esc(k)}">내보내기</button>`:''}</div>`).join('')}</div>
  <div class="grp"><b>🔔 폰 알림</b></div><div class="card inv" id="pushBox"><p class="lab">확인하는 중…</p></div>
- <div class="grp"><b>🍼 아기 기록</b></div><div class="card inv"><label class="ck"><input type="checkbox" data-xbaby ${PF().baby?'checked':''}> 홈에 수유·기저귀·잠 기록 칸 보이기</label><p class="lab">아기 기록은 이 보드 가족만 보고, 30일이 지나면 저절로 지워져요.</p></div>
+ <div class="grp"><b>🍼 아기 기록</b></div><div class="card inv"><label class="ck"><input type="checkbox" data-xbaby ${PF().baby?'checked':''}> 홈에 수유·기저귀·잠·체온 기록 칸 보이기</label><p class="lab">아기 기록은 이 보드 가족만 보고, 30일이 지나면 저절로 지워져요.</p></div>
  <div class="grp"><b>💾 백업</b></div><div class="card inv"><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="px" data-xbk="save">백업 파일 받기</button><button class="px" data-xbk="load">백업으로 되살리기</button></div><p class="lab">퀘스트·기록·일정·쿠폰을 파일 하나로 받아 둬요. 되살리면 파일 속 내용이 이 보드에 다시 들어가요.</p></div>
  <div class="acts" style="justify-content:flex-start">${!DEMO&&!standalone()?'<button class="px" data-inst>📲 홈 화면에 추가</button>':''}<button class="px" data-act="switchB">다른 보드</button><button class="px" data-act="leave">이 기기에서 나가기</button>${own?'<button class="px red" data-act="delBoard">보드 완전히 지우기</button>':''}</div>
  <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록, 켜 둔 경우 아기 기록만 저장돼요. 아기 기록은 30일 뒤 저절로 지워져요. 사진은 받지 않아요. 알림을 켜면 알림을 보낼 주소(브라우저가 만든 무작위 주소)만 저장되고, 알림을 끄거나 보드를 나가면 지워져요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
@@ -1158,29 +1158,32 @@ function paintXHome(){
  el.innerHTML=h;if($('#babyC'))paintBaby();
 }
 
-/* ---------- 아기 기록 (수유 · 기저귀 · 잠) ---------- */
+/* ---------- 아기 기록 (수유 · 기저귀 · 잠 · 체온) ---------- */
 const SIDE={L:'왼쪽',R:'오른쪽',F:'분유'};
 /* 기록 보기 필터: 종류를 누르면 그 종류만 보여요 (이 폰에만 기억) */
-const BF=[['all','전체'],['L','🤱 왼쪽'],['R','🤱 오른쪽'],['F','🍼 분유'],['w','💧 소변'],['d','💩 대변'],['sleep','😴 잠']];
-const BF_NAME={L:'왼쪽 수유',R:'오른쪽 수유',F:'분유',w:'소변',d:'대변',sleep:'잠'};
-const bkind=r=>r.kind==='feed'?r.side:r.kind==='diaper'?(r.t==='d'?'d':'w'):r.kind==='sleep'?'sleep':'';
+const BF=[['all','전체'],['L','🤱 왼쪽'],['R','🤱 오른쪽'],['F','🍼 분유'],['w','💧 소변'],['d','💩 대변'],['sleep','😴 잠'],['temp','🌡 체온']];
+const BF_NAME={L:'왼쪽 수유',R:'오른쪽 수유',F:'분유',w:'소변',d:'대변',sleep:'잠',temp:'체온'};
+const bkind=r=>r.kind==='feed'?r.side:r.kind==='diaper'?(r.t==='d'?'d':'w'):r.kind==='sleep'?'sleep':r.kind==='temp'?'temp':'';
 S.bf=ls.get('dul.bf')||'all';
+/* 체온: 34~42℃, 소수 한 자리 */
+const tempOf=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)&&n>=34&&n<=42?Math.round(n*10)/10:null};
+const tempTxt=c=>`${Number(c).toFixed(1)}℃`;
 function paintBaby(){
  const el=$('#babyC');if(!el)return;
  const all=[...S.baby].sort((a,b)=>(b.at||0)-(a.at||0)),now=Date.now(),t0=pY(today()).getTime();
  const feeds=all.filter(r=>r.kind==='feed'),lastF=feeds[0],run=feeds.find(r=>r.side!=='F'&&!r.end&&now-r.at<3*3600e3);
  const sleep=all.find(r=>r.kind==='sleep'&&!r.end&&now-r.at<16*3600e3);
  const lastBreast=feeds.find(r=>r.side==='L'||r.side==='R'),next=lastBreast?(lastBreast.side==='L'?'R':'L'):'L';
- const td=all.filter(r=>r.at>=t0),tf=td.filter(r=>r.kind==='feed'),ml=tf.reduce((s,r)=>s+(Number(r.ml)||0),0),dp=td.filter(r=>r.kind==='diaper').length;
+ const td=all.filter(r=>r.at>=t0),tf=td.filter(r=>r.kind==='feed'),ml=tf.reduce((s,r)=>s+(Number(r.ml)||0),0),dp=td.filter(r=>r.kind==='diaper').length,lt=td.find(r=>r.kind==='temp');
  const bf=BF.some(x=>x[0]===S.bf)?S.bf:'all',sh=bf==='all'?td:td.filter(r=>bkind(r)===bf);
- const row=r=>{const w=r.kind==='feed'?(r.side==='F'?`🍼 분유 ${Number(r.ml)||0}ml`:`🤱 ${SIDE[r.side]||''} 수유${r.end?` ${Math.max(1,Math.round((r.end-r.at)/60000))}분`:' 중'}`):r.kind==='diaper'?(r.t==='d'?'💩 대변':'💧 소변'):`😴 잠${r.end?` ${ago(r.end-r.at)}`:' 자는 중'}`;
+ const row=r=>{const w=r.kind==='feed'?(r.side==='F'?`🍼 분유 ${Number(r.ml)||0}ml`:`🤱 ${SIDE[r.side]||''} 수유${r.end?` ${Math.max(1,Math.round((r.end-r.at)/60000))}분`:' 중'}`):r.kind==='diaper'?(r.t==='d'?'💩 대변':'💧 소변'):r.kind==='temp'?`🌡 체온 ${tempTxt(r.c)}${Number(r.c)>=38?' · 높음':''}`:`😴 잠${r.end?` ${ago(r.end-r.at)}`:' 자는 중'}`;
   return `<div class="row" data-bid="${esc(r.id)}"><span class="date">${hm(r.at)}</span><div class="m"><span class="tt"><span>${w}</span>${whoB(r.by)}</span></div><button class="x" data-act="xbdel" data-b="${esc(r.id)}" aria-label="지우기">✕</button></div>`};
- el.innerHTML=`<div class="bh"><b class="j">🍼 아기 기록</b><span>오늘 수유 ${tf.length}회${ml?` · 분유 ${ml}ml`:''} · 기저귀 ${dp}회</span></div>
+ el.innerHTML=`<div class="bh"><b class="j">🍼 아기 기록</b><span>오늘 수유 ${tf.length}회${ml?` · 분유 ${ml}ml`:''} · 기저귀 ${dp}회${lt?` · 체온 ${tempTxt(lt.c)}`:''}</span></div>
  <p class="big">${lastF?`마지막 수유 <b>${ago(now-lastF.at)} 전</b> <small>(${hm(lastF.at)} · ${SIDE[lastF.side]||''})</small>`:'아직 수유 기록이 없어요'}</p>
  ${run?`<div class="live">🤱 ${SIDE[run.side]} 수유 중 · ${ago(now-run.at)} <button class="px sm ok" data-act="xbend" data-b="${esc(run.id)}">끝</button></div>`:''}
  ${sleep?`<div class="live">😴 자는 중 · ${ago(now-sleep.at)} <button class="px sm ok" data-act="xbend" data-b="${esc(sleep.id)}">깼어요</button></div>`:''}
  <div class="bb"><button class="px ${next==='L'?'y':''}" data-act="xfeed" data-s="L">🤱 왼쪽</button><button class="px ${next==='R'?'y':''}" data-act="xfeed" data-s="R">🤱 오른쪽</button><button class="px" data-act="xfeed" data-s="F">🍼 분유</button>
- <button class="px" data-act="xdiaper" data-s="w">💧 소변</button><button class="px" data-act="xdiaper" data-s="d">💩 대변</button>${sleep?'':'<button class="px" data-act="xsleep">😴 잠</button>'}</div>
+ <button class="px" data-act="xdiaper" data-s="w">💧 소변</button><button class="px" data-act="xdiaper" data-s="d">💩 대변</button>${sleep?'':'<button class="px" data-act="xsleep">😴 잠</button>'}<button class="px" data-act="xtemp">🌡 체온</button></div>
  ${lastBreast?`<p class="lab">다음은 ${SIDE[next]} 차례예요.</p>`:''}
  <details class="bl"${S.blOpen?' open':''}><summary>오늘 기록 ${td.length}개${bf!=='all'?` · ${BF_NAME[bf]}만 보는 중`:''}</summary>
  <span class="opt bf" data-xbf>${BF.map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${bf===k}">${t} ${k==='all'?td.length:td.filter(r=>bkind(r)===k).length}</button>`).join('')}</span>
@@ -1376,6 +1379,9 @@ act=async function(a,t,id){
  case 'xbend':{const r=S.baby.find(x=>x.id===t.dataset.b);if(!r)return;if(await W(()=>col('baby').doc(r.id).update({end:Date.now()})))toast(r.kind==='sleep'?`😴 ${ago(Date.now()-r.at)} 잤어요`:`🤱 ${ago(Date.now()-r.at)} 수유했어요`);return}
  case 'xdiaper':if(await babyAdd({kind:'diaper',t:t.dataset.s,at:Date.now()}))toast(t.dataset.s==='d'?'💩 대변 기록':'💧 소변 기록');return;
  case 'xsleep':if(await babyAdd({kind:'sleep',at:Date.now(),end:0}))toast('😴 잠 시작');return;
+ case 'xtemp':{openD('temp',`<h3>🌡 체온 몇 도?</h3><form id="tpF" class="form"><span class="opt" id="tpO">${['36.5','37.0','37.5','38.0','38.5'].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><input id="tpI" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="직접 적기 (예: 36.8)"><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">기록</button></div></form>`);
+  $('#tpO').onclick=e=>{const b=e.target.closest('button');if(b)$('#tpI').value=b.dataset.v};
+  $('#tpF').onsubmit=async e=>{e.preventDefault();const c=tempOf($('#tpI').value);if(c==null){toast('34~42℃ 사이로 적어 주세요');return}closeD();if(await babyAdd({kind:'temp',c,at:Date.now()}))toast(`🌡 체온 ${tempTxt(c)} 기록`)};return}
  case 'xbdel':{const r=S.baby.find(x=>x.id===t.dataset.b);if(!r)return;if(!await ask('이 기록을 지울까요?',`${hm(r.at)} 기록`,'지우기'))return;await W(()=>col('baby').doc(r.id).delete());return}
  }
  return _act(a,t,id);
@@ -1423,6 +1429,7 @@ demoStart=function(){
  put('baby','b4',{kind:'sleep',at:mins(180),end:mins(95),by:b});
  put('baby','b5',{kind:'feed',side:'R',at:mins(75),end:mins(62),by:b});
  put('baby','b6',{kind:'diaper',t:'d',at:mins(40),by:a});
+ put('baby','b7',{kind:'temp',c:36.8,at:mins(20),by:b});
  put('stickers','s1',{to:a,by:b,emoji:'👍',msg:'설거지 고마워',at:mins(90)});
  put('stickers','s2',{to:b,by:a,emoji:'🍀',msg:'새벽 수유 수고했어',at:mins(400)});
  put('stickers','s3',{to:c,by:b,emoji:'🌟',msg:'강아지 산책 최고야',at:mins(1500)});
