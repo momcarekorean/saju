@@ -201,8 +201,6 @@ dialog p{margin:0 0 10px}
 .bl{margin-top:10px}.bl summary{cursor:pointer;font:15px var(--j)}.bl .list{margin-top:8px}
 .bl .bf{margin-top:8px}.bl .bf button{font-size:13px;padding:5px 8px}
 .bars{display:grid;gap:8px;margin:6px 0}.bar{display:grid;grid-template-columns:68px 1fr;gap:2px 8px;align-items:center}.bar .bn{font:15px var(--j);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .bt{height:16px;border:2px solid var(--line);background:var(--card)}.bar .bt i{display:block;height:100%;background:var(--c)}.bar .bv{grid-column:2;font-size:13px;color:var(--sub)}
-.pic{border:2px solid var(--line);padding:0;width:34px;height:34px;flex:none;background:var(--card);cursor:pointer}.pic img{width:100%;height:100%;object-fit:cover;display:block}
-img.xphoto{display:block;max-width:100%;max-height:60vh;margin:8px auto;border:2px solid var(--line)}
 .xpi{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.xpi .chk{box-shadow:none;width:30px;height:30px;font-size:18px}.xpi[aria-pressed=true] .chk{background:var(--ok);color:var(--dk)}.xpi[aria-pressed=false]{opacity:.5}
 label.ck{display:flex;gap:8px;align-items:center;font-size:15px;margin:8px 0;cursor:pointer}label.ck input{width:20px;height:20px;flex:none}
 .kidban{padding:12px;font-size:17px;background:var(--ybg)}
@@ -971,9 +969,9 @@ function paintSettings(){
  <div class="grp"><b>구성원</b></div><div class="list">${MEMS.map(k=>`<div class="row ${cls(k)}" data-k="${esc(k)}">${face2(k)}<div class="m"><span class="tt"><span>${esc(nm(k))}</span>${role(k)?`<span class="dw">${esc(role(k))}</span>`:''}${k===B.my?'<span class="dw today">이 기기</span>':''}${k===B.owner?'<span class="dw">👑 주인</span>':''}</span></div><button class="x" data-act="rename" data-k="${esc(k)}" aria-label="${esc(nm(k))} 프로필 수정">✎</button>${own&&k!==B.my?`<button class="px sm" data-act="kick" data-k="${esc(k)}">내보내기</button>`:''}</div>`).join('')}</div>
  <div class="grp"><b>🔔 폰 알림</b></div><div class="card inv" id="pushBox"><p class="lab">확인하는 중…</p></div>
  <div class="grp"><b>🍼 아기 기록</b></div><div class="card inv"><label class="ck"><input type="checkbox" data-xbaby ${PF().baby?'checked':''}> 홈에 수유·기저귀·잠 기록 칸 보이기</label><p class="lab">아기 기록은 이 보드 가족만 보고, 30일이 지나면 저절로 지워져요.</p></div>
- <div class="grp"><b>💾 백업</b></div><div class="card inv"><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="px" data-xbk="save">백업 파일 받기</button><button class="px" data-xbk="load">백업으로 되살리기</button></div><p class="lab">퀘스트·기록·일정·쿠폰을 파일 하나로 받아 둬요. 인증 사진은 빠져요. 되살리면 파일 속 내용이 이 보드에 다시 들어가요.</p></div>
+ <div class="grp"><b>💾 백업</b></div><div class="card inv"><div class="acts" style="justify-content:flex-start;margin-top:0"><button class="px" data-xbk="save">백업 파일 받기</button><button class="px" data-xbk="load">백업으로 되살리기</button></div><p class="lab">퀘스트·기록·일정·쿠폰을 파일 하나로 받아 둬요. 되살리면 파일 속 내용이 이 보드에 다시 들어가요.</p></div>
  <div class="acts" style="justify-content:flex-start">${!DEMO&&!standalone()?'<button class="px" data-inst>📲 홈 화면에 추가</button>':''}<button class="px" data-act="switchB">다른 보드</button><button class="px" data-act="leave">이 기기에서 나가기</button>${own?'<button class="px red" data-act="delBoard">보드 완전히 지우기</button>':''}</div>
- <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록, 켜 둔 경우 아기 기록과 인증 사진만 저장돼요. 아기 기록은 30일, 인증 사진은 7일 뒤 저절로 지워져요. 알림을 켜면 알림을 보낼 주소(브라우저가 만든 무작위 주소)만 저장되고, 알림을 끄거나 보드를 나가면 지워져요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
+ <details class="priv"><summary>저장되는 정보</summary><p>이 앱은 가입을 받지 않아요. 기기마다 무작위 번호로 접속하고, 보드에는 여러분이 적은 별명·역할·퀘스트·일정·메모·장보기 목록, 켜 둔 경우 아기 기록만 저장돼요. 아기 기록은 30일 뒤 저절로 지워져요. 사진은 받지 않아요. 알림을 켜면 알림을 보낼 주소(브라우저가 만든 무작위 주소)만 저장되고, 알림을 끄거나 보드를 나가면 지워져요. 실명이나 연락처, 건강 정보처럼 민감한 내용은 적지 말아 주세요. 보드 주인은 ‘보드 완전히 지우기’로 모든 기록을 지울 수 있어요.</p></details>
  <div class="acts"><button class="px y" data-d="no">닫기</button></div>`;
  paintPush();
  $('#bnF').onsubmit=async e=>{e.preventDefault();if(DEMO){toast('예시 화면이라 바꿀 수 없어요');return}const v=$('#bnI').value.trim().slice(0,20);if(!v)return;
@@ -1129,7 +1127,6 @@ const ago=ms=>{const m=Math.max(0,Math.floor(ms/60000));return m<1?'방금':m<60
 const hm=ts=>{const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const dayNo=d=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
 const hsh=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
-const IMG_OK=u=>typeof u==='string'&&u.length<30000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 
 /* ---------- 담당 순번 돌리기 ---------- */
 function rotWho(q){
@@ -1138,7 +1135,7 @@ function rotWho(q){
  return MEMS[(p+hsh(q.id))%n];
 }
 
-/* ---------- 홈: 유통기한 임박 · 아기 기록 · 순번 · 인증 사진 ---------- */
+/* ---------- 홈: 유통기한 임박 · 아기 기록 · 순번 ---------- */
 const _renderHome=renderHome;
 renderHome=function(){
  const orig=S.quests;
@@ -1147,11 +1144,6 @@ renderHome=function(){
  for(const q of orig){
   const row=$(`#quests [data-id="${window.CSS&&CSS.escape?CSS.escape(q.id):q.id}"]`);if(!row)continue;
   if(q.who==='rot'){const tt=row.querySelector('.tt .pen');if(tt)tt.insertAdjacentHTML('beforebegin','<span class="dw">🔁 순번</span>')}
-  if(S.ordering||(q.type||'daily')==='instant')continue;
-  const c=clr(q);if(!c)continue;
-  const ph=S.photos.find(p=>p.id===c.id),x=row.querySelector('[data-act=delq]');
-  const btn=ph&&IMG_OK(ph.img)?`<button class="pic" data-act="xviewPhoto" data-c="${esc(c.id)}" aria-label="인증 사진 보기"><img src="${esc(ph.img)}" alt=""></button>`:`<button class="x" data-act="xphoto" data-c="${esc(c.id)}" aria-label="인증 사진 올리기">📷</button>`;
-  if(x)x.insertAdjacentHTML('beforebegin',btn);
  }
  paintXHome();
 };
@@ -1267,54 +1259,6 @@ function openSticker(){
   if(await W(()=>col('stickers').add({to:st.to,by:S.me,emoji:em,msg,at:Date.now()}))){toast(`${em} ${nm(st.to)}에게 보냈어요`);log(`칭찬 스티커 ${em} → ${nm(st.to)}`)}};
 }
 
-/* ---------- 완료 사진 인증 (작게 줄여서 보드에만, 7일 뒤 자동 삭제) ---------- */
-let photoOk=false;
-function pickPhoto(cid){
- if(!photoOk&&ls.get('dul.photoOk')!=='1'){
-  openD('photook',`<h3>📷 인증 사진 올리기</h3><p>집안일 인증 사진을 올리려면 이 앱이 <b>카메라</b>나 <b>사진 보관함</b>을 열어야 해요. 폰이 접근을 물어보면 <b>허용</b>을 눌러 주세요.</p><p class="lab">사진은 작게 줄여 우리 가족 보드에만 올라가고, 7일 뒤 저절로 지워져요. 다른 사진에는 손대지 않아요. 허용 안 함을 누르면 사진 없이 그대로 쓸 수 있어요.</p><div class="acts"><button type="button" class="px" data-d="no">허용 안 함</button><button type="button" class="px y" id="phOk">허용</button></div>`);
-  $('#phOk').onclick=()=>{photoOk=true;ls.set('dul.photoOk','1');photoSrc(cid)};return}
- photoSrc(cid)}
-function photoSrc(cid){
- openD('photosrc',`<h3>📷 인증 사진 올리기</h3><p class="lab">사진을 찍거나 앨범에서 골라 주세요.</p><div class="acts" style="flex-wrap:wrap"><button type="button" class="px y" data-ph="cam">📸 사진 찍기</button><button type="button" class="px" data-ph="lib">🖼 앨범에서 고르기</button><button type="button" class="px" data-d="no">취소</button></div>`);
- for(const b of document.querySelectorAll('#dlgB [data-ph]'))b.onclick=()=>{closeD();photoFile(cid,b.dataset.ph==='cam')}}
-function photoFile(cid,cam){
- /* 아이폰은 화면에 붙지 않은 파일 칸의 선택 결과를 놓칠 수 있어서, 잠깐 화면에 붙여 두고 끝나면 떼요 */
- const i=document.createElement('input');i.type='file';i.accept='image/*';if(cam)i.setAttribute('capture','environment');
- i.style.cssText='position:fixed;left:-9999px;width:1px;height:1px;opacity:0';document.body.appendChild(i);
- const done=()=>setTimeout(()=>i.remove(),0);i.addEventListener('cancel',done);
- i.onchange=async()=>{const f=i.files&&i.files[0];done();if(!f)return;let img;
-  try{img=await shrink(f)}catch(e){toast(photoErr(f),7000);return}
-  if(!img){toast('사진이 너무 커서 줄이지 못했어요. 다른 사진으로 해 주세요');return}
-  const c=S.clears.find(x=>x.id===cid);if(!c){toast('완료 기록을 찾지 못했어요');return}
-  if(await W(()=>col('photos').doc(cid).set({img,by:S.me||c.by,at:Date.now(),title:c.title||'',questId:c.questId||''}))){toast('📷 인증 사진을 올렸어요. 7일 뒤 저절로 지워져요');log(`인증 사진 · ${c.title||''}`)}};
- i.click();
-}
-function photoErr(f){
- const t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase(),mb=(f.size/1048576).toFixed(1);
- if(/heic|heif/.test(t)||/\.(heic|heif)$/.test(n))return `이 사진 형식(HEIC)은 읽지 못했어요. 아이폰 설정 → 카메라 → 포맷에서 '높은 호환성'으로 바꾸거나, 앨범에서 다시 골라 주세요. (${mb}MB)`;
- return `사진을 읽지 못했어요. 다른 사진으로 해 보거나 카메라 해상도를 낮춰 주세요. (${t||'형식 모름'} · ${mb}MB)`}
-function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=e=>{URL.revokeObjectURL(u);rej(e)};im.src=u})}
-function readURL(f){return new Promise((res,rej)=>{const d=new FileReader();d.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=d.result};d.onerror=rej;d.readAsDataURL(f)})}
-/* 사진을 여러 방법으로 읽어요. 아주 큰 사진은 읽으면서 바로 줄여요 */
-async function decodeImg(f){
- try{const im=await loadImg(f);if(im.naturalWidth||im.width)return im}catch(e){}
- if(window.createImageBitmap){
-  try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
-  try{return await createImageBitmap(f,{resizeWidth:720,resizeQuality:'medium',imageOrientation:'from-image'})}catch(e){}}
- return await readURL(f)}
-async function shrink(f){
- const im=await decodeImg(f),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)throw new Error('empty');
- for(const[sz,q]of [[360,.6],[320,.5],[280,.45],[240,.4],[200,.35]]){
-  const r=Math.min(1,sz/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*r)),h=Math.max(1,Math.round(ih*r));
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
-  const u=cv.toDataURL('image/jpeg',q);if(u.length<15000&&IMG_OK(u))return u}
- return null;
-}
-function viewPhoto(cid){
- const p=S.photos.find(x=>x.id===cid);if(!p||!IMG_OK(p.img)){toast('사진이 없어요');return}
- openD('photo',`<h3>📷 ${esc(p.title||'인증 사진')}</h3><img class="xphoto" src="${esc(p.img)}" alt="${esc(p.title||'')} 인증 사진"><p class="lab">${esc(nm(p.by))} · ${md(p.at)} · 7일 뒤 저절로 지워져요</p><div class="acts"><button class="px red" data-act="xphdel" data-c="${esc(cid)}">사진 지우기</button><button class="px y" data-d="no">닫기</button></div>`);
-}
-
 /* ---------- 오래된 기록 정리 (하루 한 번) ---------- */
 async function cleanup(){
  if(DEMO||!B||!loaded||!db)return;const k='dul.clean.'+B.id;if(ls.get(k)===today())return;ls.set(k,today());
@@ -1422,9 +1366,6 @@ act=async function(a,t,id){
  case 'xpackAdd':return packAdd();
  case 'xsticker':return openSticker();
  case 'xstdel':{const s=S.stickers.find(x=>x.id===t.dataset.s);if(!s)return;if(!await ask('스티커를 지울까요?',`${s.emoji||''} ${nm(s.to)}에게 보낸 스티커`,'지우기'))return;await W(()=>col('stickers').doc(s.id).delete());return}
- case 'xphoto':return needMe()&&pickPhoto(t.dataset.c);
- case 'xviewPhoto':return viewPhoto(t.dataset.c);
- case 'xphdel':{const c=t.dataset.c;closeD();if(await W(()=>col('photos').doc(c).delete()))toast('사진을 지웠어요');return}
  case 'xfeed':{const sd=t.dataset.s,now=Date.now();
   if(sd==='F'){openD('formula',`<h3>🍼 분유 몇 ml?</h3><form id="mlF" class="form"><span class="opt" id="mlO">${[60,90,120,150,180,200,240].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</span><input id="mlI" type="number" min="1" max="500" inputmode="numeric" placeholder="직접 적기 (ml)"><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">기록</button></div></form>`);
    $('#mlO').onclick=e=>{const b=e.target.closest('button');if(b)$('#mlI').value=b.dataset.v};
