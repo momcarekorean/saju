@@ -115,10 +115,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .form .r>*{flex:1 1 110px}
 input,select,textarea{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:0;padding:0 10px;font-size:16px;width:100%}
 textarea{padding:8px 10px;min-height:72px;resize:vertical}
-label.lb{display:grid;gap:4px;font-size:13px;color:var(--sub)}
+label.lb,div.lb{display:grid;gap:4px;font-size:13px;color:var(--sub)}
 .opt{display:flex;gap:6px;flex-wrap:wrap}
 .opt button{border:2px solid var(--line);background:var(--card);min-height:38px;padding:0 10px;font:14px var(--j);box-shadow:2px 2px 0 var(--line)}
 .opt button[aria-pressed=true]{background:var(--y);color:var(--dk)}
+.pemo button{min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}.pemo-now{font-size:22px;margin-left:4px;vertical-align:middle}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);margin:0 0 12px;background:var(--card)}
 .seg button{border:0;background:transparent;min-height:44px;font:17px var(--j)}
 .seg button+button{border-left:2px solid var(--line)}
@@ -143,6 +144,7 @@ label.lb{display:grid;gap:4px;font-size:13px;color:var(--sub)}
 .legend i{display:inline-block;width:9px;height:9px;background:var(--c);border:1px solid var(--line);margin-right:3px}
 .date{font:13px var(--j);border:1px solid var(--line);background:var(--soft);padding:0 6px;white-space:nowrap}
 .memo{font-size:13px;color:var(--sub);margin-top:2px;overflow-wrap:anywhere;white-space:pre-wrap}
+.uprow{width:100%;text-align:left;font:inherit;color:inherit;margin-bottom:8px}.uprow .m{display:block;min-width:0}.uprow .upm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.uprow .upgo{font-size:22px;color:var(--sub)}
 /* shop */
 .wallet{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .wallet b{font:17px var(--j)}
@@ -230,10 +232,10 @@ body.kid #quests .t{font-size:19px}
   <form class="card form" id="nq" autocomplete="off" style="margin-top:18px">
    <b class="j" style="font-size:18px">＋ 새 퀘스트</b>
    <input id="nqT" maxlength="40" placeholder="예: 🧽 싱크대 닦기">
-   <label class="lb">유형<span class="opt" data-g="type"><button type="button" data-v="daily">데일리</button><button type="button" data-v="weekly">주간</button><button type="button" data-v="instant">⚡ 수시</button></span></label>
-   <label class="lb" data-wk>요일<span class="opt" data-g="dow"></span></label>
-   <label class="lb">보상<span class="opt" data-g="xp"></span></label>
-   <label class="lb">담당<span class="opt" data-g="who"></span></label>
+   <div role="group" class="lb">유형<span class="opt" data-g="type"><button type="button" data-v="daily">데일리</button><button type="button" data-v="weekly">주간</button><button type="button" data-v="instant">⚡ 수시</button></span></div>
+   <div role="group" class="lb" data-wk>요일<span class="opt" data-g="dow"></span></div>
+   <div role="group" class="lb">보상<span class="opt" data-g="xp"></span></div>
+   <div role="group" class="lb">담당<span class="opt" data-g="who"></span></div>
    <button class="px y">추가</button>
   </form>
   <button class="px" data-act="packs" type="button" style="width:100%;margin-top:12px">📦 계절 점검·아이 퀘스트 모음에서 고르기</button>
@@ -286,7 +288,7 @@ body.kid #quests .t{font-size:19px}
   <div class="sec"><h2>✅ 공통 할 일</h2><span class="sum" id="tsum"></span></div>
   <form class="card form" id="tF" autocomplete="off" style="margin-bottom:12px">
    <input id="tN" maxlength="40" placeholder="가족 모두 기억해야 하는 일">
-   <div class="r"><label class="lb">담당<span class="opt" data-g="twho"></span></label><button class="px y" style="flex:0 0 auto">추가</button></div>
+   <div class="r"><div role="group" class="lb">담당<span class="opt" data-g="twho"></span></div><button class="px y" style="flex:0 0 auto">추가</button></div>
   </form>
   <div class="list" id="todos"></div>
  </section>
@@ -489,7 +491,7 @@ function renderCal(){
  $('#cal').innerHTML=h;
  const up=[],d0=new Date();
  for(let i=0;i<400&&up.length<5;i++){const k=ymd(new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i));for(const e of evOn(k))if(up.length<5)up.push([e,k])}
- $('#up').innerHTML=up.length?up.map(([e,k])=>{const d=pY(k);return `<div class="row ${cls(e.who)}"><span class="date">${d.getMonth()+1}.${d.getDate()} ${DOWS[d.getDay()]}</span><div class="m"><span class="tt"><span class="dots"><i></i></span>${e.time?`<b class="j">${esc(e.time)}</b>`:''}<span>${esc(e.title)}</span>${e.repeat==='weekly'||e.repeat==='yearly'?'🔁':''}</span></div></div>`}).join(''):'<div class="empty">🗓 다가오는 일정이 없어요</div>';
+ $('#up').innerHTML=up.length?up.map(([e,k])=>{const d=pY(k);return `<button type="button" class="row uprow ${cls(e.who)}" data-act="day" data-d="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${esc(e.title)} 자세히 보기"><span class="date">${d.getMonth()+1}.${d.getDate()} ${DOWS[d.getDay()]}</span><span class="m"><span class="tt"><span class="dots"><i></i></span>${e.time?`<b class="j">${esc(e.time)}</b>`:''}<span>${esc(e.title)}</span>${e.repeat==='weekly'||e.repeat==='yearly'?'🔁':''}</span>${e.memo?`<span class="memo upm">📝 ${esc(e.memo)}</span>`:''}</span><span class="upgo" aria-hidden="true">›</span></button>`}).join(''):'<div class="empty">🗓 다가오는 일정이 없어요</div>';
  if(dlgKind==='day')paintDay();
 }
 
@@ -631,7 +633,7 @@ async function act(a,t,id){
   if(!await ask('일정을 지울까요?',`${e.title}${rep?' — 반복 일정이라 모든 주·해의 일정이 함께 지워져요.':''}`,'지우기'))return;
   if(await W(()=>col('events').doc(e.id).delete()))toast('일정을 지웠어요');dlgState={date:d};openD('day','<div id="dayB"></div>');paintDay();return}
  case 'buy':{const it=S.fridge.find(i=>i.id===id);if(!it)return;dlgState={id,place:it.place||'냉장'};
-  openD('stock',`<h3>${esc(it.name)} 재고에 넣기</h3><form id="stF" class="form"><label class="lb">넣을 위치<span class="opt" id="stP"></span></label><label class="lb">유통기한 (선택)<input type="date" id="stE"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">재고에 넣기</button></div></form>`);
+  openD('stock',`<h3>${esc(it.name)} 재고에 넣기</h3><form id="stF" class="form"><div role="group" class="lb">넣을 위치<span class="opt" id="stP"></span></div><label class="lb">유통기한 (선택)<input type="date" id="stE"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">재고에 넣기</button></div></form>`);
   const paint=()=>$('#stP').innerHTML=['냉장','냉동','실온'].map(p=>`<button type="button" data-v="${p}" aria-pressed="${dlgState.place===p}">${p}</button>`).join('');paint();
   $('#stP').onclick=e=>{const b=e.target.closest('button');if(b){dlgState.place=b.dataset.v;paint()}};
   $('#stF').onsubmit=async e=>{e.preventDefault();const exp=$('#stE').value||'',pl=dlgState.place;closeD();
@@ -657,7 +659,7 @@ async function act(a,t,id){
 
 function editQuest(q){
  const st={type:q.type||'daily',dow:q.dow>=0?q.dow:-1,xp:Number(q.xp)||10,who:q.who||'both'};
- openD('quest',`<h3>퀘스트 수정</h3><form id="eqF" class="form"><input id="eqT" maxlength="40" value="${esc(q.title)}"><label class="lb">유형<span class="opt" data-g="type"></span></label><label class="lb" id="eqW">요일<span class="opt" data-g="dow"></span></label><label class="lb">담당<span class="opt" data-g="who"></span></label><label class="lb">보상<span class="opt" data-g="xp"></span></label><p class="lab" id="eqN" hidden>유형을 바꾸면 이 퀘스트의 지난 완료 기록이 지워져요.</p><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
+ openD('quest',`<h3>퀘스트 수정</h3><form id="eqF" class="form"><input id="eqT" maxlength="40" value="${esc(q.title)}"><div role="group" class="lb">유형<span class="opt" data-g="type"></span></div><div role="group" class="lb" id="eqW">요일<span class="opt" data-g="dow"></span></div><div role="group" class="lb">담당<span class="opt" data-g="who"></span></div><div role="group" class="lb">보상<span class="opt" data-g="xp"></span></div><p class="lab" id="eqN" hidden>유형을 바꾸면 이 퀘스트의 지난 완료 기록이 지워져요.</p><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
  const f=$('#eqF');const paint=()=>{for(const g of ['type','dow','xp','who'])f.querySelector(`[data-g=${g}]`).innerHTML=optHTML(g,st[g]);$('#eqW').hidden=st.type!=='weekly';$('#eqN').hidden=st.type===(q.type||'daily')};paint();
  f.addEventListener('click',e=>optClick(e,st,paint));
  f.onsubmit=async e=>{e.preventDefault();const title=$('#eqT').value.trim().slice(0,40);if(!title){toast('퀘스트 이름을 적어 주세요');return}
@@ -672,7 +674,7 @@ function paintDay(){
 }
 function editEvent(e,date){
  const st={who:e?e.who:'both',repeat:e?e.repeat||'none':'none'};
- openD('event',`<h3>${e?'일정 수정':'일정 추가'}</h3><form id="evF" class="form"><input id="evT" maxlength="40" placeholder="제목" value="${e?esc(e.title):''}"><label class="lb">누구<span class="opt" id="evW"></span></label><label class="lb">시간 (선택)<input id="evH" type="time" value="${e?esc(e.time||''):''}"></label><label class="lb">메모 (선택)<textarea id="evM" maxlength="200">${e?esc(e.memo||''):''}</textarea></label><label class="lb">반복<span class="opt" id="evR"></span></label><p class="lab">반복 일정은 어느 주·어느 해에서 지워도 전체가 지워져요.</p><div class="acts"><button type="button" class="px" data-d="back">취소</button><button class="px y">저장</button></div></form>`);
+ openD('event',`<h3>${e?'일정 수정':'일정 추가'}</h3><form id="evF" class="form"><input id="evT" maxlength="40" placeholder="제목" value="${e?esc(e.title):''}"><div role="group" class="lb">누구<span class="opt" id="evW"></span></div><label class="lb">시간 (선택)<input id="evH" type="time" value="${e?esc(e.time||''):''}"></label><label class="lb">메모 (선택)<textarea id="evM" maxlength="200">${e?esc(e.memo||''):''}</textarea></label><div role="group" class="lb">반복<span class="opt" id="evR"></span></div><p class="lab">반복 일정은 어느 주·어느 해에서 지워도 전체가 지워져요.</p><div class="acts"><button type="button" class="px" data-d="back">취소</button><button class="px y">저장</button></div></form>`);
  const paint=()=>{$('#evW').innerHTML=[...MEMS.map(k=>[k,nm(k)]),['both','함께']].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${st.who===k}">${esc(t)}</button>`).join('');$('#evR').innerHTML=[['none','반복 없음'],['weekly','🔁 매주'],['yearly','🔁 매년']].map(([k,t])=>`<button type="button" data-v="${k}" aria-pressed="${st.repeat===k}">${t}</button>`).join('')};paint();
  $('#evW').onclick=x=>{const b=x.target.closest('button');if(b){st.who=b.dataset.v;paint()}};
  $('#evR').onclick=x=>{const b=x.target.closest('button');if(b){st.repeat=b.dataset.v;paint()}};
@@ -683,8 +685,11 @@ function editEvent(e,date){
   dlgState={date};openD('day','<div id="dayB"></div>');paintDay()};
 }
 function editProd(p){
- openD('prod',`<h3>${p?'상품 수정':'보상 상품 추가'}</h3><form id="pF" class="form"><div class="r"><label class="lb" style="flex:0 0 80px">이모지<input id="pE" maxlength="4" value="${p?esc(p.emoji||''):'🎁'}"></label><label class="lb">이름<input id="pN" maxlength="30" value="${p?esc(p.name):''}" placeholder="예: 설거지 대신 해주기"></label></div><label class="lb">가격 (코인)<input id="pP" type="number" min="1" max="99999" inputmode="numeric" value="${p?Number(p.price)||0:100}"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
- $('#pF').onsubmit=async e=>{e.preventDefault();const name=$('#pN').value.trim(),price=Math.max(1,Math.min(99999,parseInt($('#pP').value,10)||0)),emoji=$('#pE').value.trim()||'🎁';
+ const cur=p&&p.emoji?p.emoji:'🎁',emos=PEMO.includes(cur)?PEMO:[cur,...PEMO];let pe=cur;
+ openD('prod',`<h3>${p?'상품 수정':'보상 상품 추가'}</h3><form id="pF" class="form"><label class="lb">이름<input id="pN" maxlength="30" value="${p?esc(p.name):''}" placeholder="예: 설거지 대신 해주기"></label><div role="group" class="lb">이모지 <span id="pEnow" class="pemo-now">${esc(cur)}</span><span class="opt pemo" id="pE"></span></div><label class="lb">가격 (코인)<input id="pP" type="number" min="1" max="99999" inputmode="numeric" value="${p?Number(p.price)||0:100}"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
+ const paintE=()=>{$('#pE').innerHTML=emos.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="${pe===x}" aria-label="이모지 ${esc(x)}">${esc(x)}</button>`).join('');$('#pEnow').textContent=pe};paintE();
+ $('#pE').onclick=e=>{const b=e.target.closest('button');if(b&&emos.includes(b.dataset.v)){pe=b.dataset.v;paintE()}};
+ $('#pF').onsubmit=async e=>{e.preventDefault();const name=$('#pN').value.trim(),price=Math.max(1,Math.min(99999,parseInt($('#pP').value,10)||0)),emoji=emos.includes(pe)?pe:'🎁';
   if(!name){toast('상품 이름을 적어 주세요');return}closeD();
   if(p?await W(()=>col('products').doc(p.id).update({name,price,emoji})):await W(()=>col('products').add({name,price,emoji,at:Date.now()})))toast(p?'상품을 고쳤어요':'🛍 상품을 추가했어요')};
 }
@@ -958,7 +963,7 @@ document.addEventListener('click',e=>{
 function paintSettings(){
  if(!B)return;const own=B.owner===B.my,face2=k=>`<span class="mini">${face(k)}</span>`;
  $('#dlgB').innerHTML=`<h3>⚙ 보드 설정</h3>
- <form id="bnF" class="form"><label class="lb">보드 이름<span class="r"><input id="bnI" maxlength="20" value="${esc(B.name)}"><button class="px sm" style="flex:0 0 auto">저장</button></span></label></form>
+ <form id="bnF" class="form"><div class="lb"><label for="bnI">보드 이름</label><span class="r"><input id="bnI" maxlength="20" value="${esc(B.name)}"><button class="px sm" style="flex:0 0 auto">저장</button></span></div></form>
  <div class="card inv"><b class="j">가족 초대 · ${MEMS.length}/6명</b>
   <p class="code" aria-label="초대 코드">${esc(fmtCode(B.code))}</p>
   <div class="acts" style="justify-content:flex-start;margin-top:4px">${MEMS.length<6?'<button class="px y" data-act="shareLink">초대 링크 보내기</button><button class="px" data-act="copyLink">링크 복사</button>':'<span class="lab">6명이 꽉 찼어요</span>'}${own?'<button class="px" data-act="newCode">코드 새로 만들기</button>':''}</div>
@@ -979,7 +984,7 @@ function editProfile(k){
  const p=S.members[k]||{},st={look:p.look==='b'?'b':'a',ci:Number.isInteger(p.ci)?p.ci:0,role:p.role||''};
  openD('profile',`<h3>프로필 바꾸기</h3><form id="pfF" class="form"><label class="lb">별명 (12자)<input id="pfN" maxlength="12" value="${esc(nm(k))}" required></label>
  <label class="lb">역할 (선택)<input id="pfR" maxlength="8" value="${esc(st.role)}" placeholder="예: 엄마"></label><span class="opt" id="pfRo">${ROLES.map(r=>`<button type="button" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</span>
- <label class="lb">캐릭터<span class="opt" id="pfL"></span></label><label class="lb">색<span class="opt" id="pfC"></span></label>
+ <div role="group" class="lb">캐릭터<span class="opt" id="pfL"></span></div><div role="group" class="lb">색<span class="opt" id="pfC"></span></div>
  <label class="ck"><input type="checkbox" id="pfK" ${p.kid?'checked':''}> 🧒 아이 모드 (큰 글씨, 내 퀘스트와 상점만)</label>
  <p class="lab">실명 대신 별명을 써 주세요.</p><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">저장</button></div></form>`);
  const paint=()=>{$('#pfL').innerHTML=[['a','긴 머리'],['b','짧은 머리']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st.look===v}"><span class="mini">${faceRaw(v,st.ci)}</span>${t}</button>`).join('');
@@ -1042,6 +1047,8 @@ function chromeURL(){
 function chromeIntent(){const u=chromeURL();
  return 'intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'}
 const CHROME_BTN='<button class="px y" data-inst-chrome>크롬에서 열어 설치하기</button>';
+const KAKAO=/KAKAOTALK/i.test(navigator.userAgent||'');
+const EXT_BTN='<button class="px y" data-inst-ext>사파리로 열기</button>';
 let instOS=null;
 const INST={
  android:['오른쪽 위의 <b>⋮</b>(점 세 개) 메뉴를 눌러요.','<b>앱 설치</b>(또는 <b>홈 화면에 추가 → 설치</b>)를 눌러요.','홈 화면에 생긴 🏡 아이콘으로 열고, ⚙ 설정에서 <b>알림 켜기</b>를 눌러요.'],
@@ -1055,7 +1062,7 @@ function paintInstall(){
   other=k==='android-other'||k==='inapp-android',
   key=k==='inapp'?'inapp':os==='ios'?(k==='ios-other'?'ios-other':'ios-safari'):(other?'android-other':'android');
  const steps=INST[key];
- const top=os!=='android'?'':other?`<div class="acts" style="justify-content:flex-start">${CHROME_BTN}</div><p class="lab">안드로이드는 크롬으로 설치해야 폰 알림이 와요. 삼성 인터넷 같은 다른 브라우저의 바로가기로는 알림이 안 와요.</p>`
+ const top=k==='inapp'&&KAKAO?`<div class="acts" style="justify-content:flex-start">${EXT_BTN}</div><p class="lab">카카오톡 안에서는 홈 화면 추가와 알림이 안 돼요. 사파리로 연 다음 아래 순서대로 해 주세요.</p>`:os!=='android'?'':other?`<div class="acts" style="justify-content:flex-start">${CHROME_BTN}</div><p class="lab">안드로이드는 크롬으로 설치해야 폰 알림이 와요. 삼성 인터넷 같은 다른 브라우저의 바로가기로는 알림이 안 와요.</p>`
   :bip?'<div class="acts" style="justify-content:flex-start"><button class="px y" data-inst-go>바로 설치</button></div><p class="lab">버튼이 안 되면 아래 순서대로 해 주세요.</p>':'';
  $('#dlgB').innerHTML=`<h3>📲 홈 화면에 추가</h3>
  <p>설치 파일을 내려받는 게 아니라, 홈 화면에 아이콘을 만들어 앱처럼 바로 열리게 해요. 가입도 필요 없어요.</p>
@@ -1071,6 +1078,7 @@ function openInstall(){instOS=null;openD('install','');paintInstall()}
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-inst]')){e.preventDefault();openInstall();return}
  if(e.target.closest('[data-inst-chrome]')){e.preventDefault();location.href=chromeIntent();return}
+ if(e.target.closest('[data-inst-ext]')){e.preventDefault();location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(chromeURL());return}
  const o=e.target.closest('[data-inst-os] button');if(o){instOS=o.dataset.v;paintInstall();return}
  if(e.target.closest('[data-inst-go]')&&bip){const p=bip;bip=null;try{await p.prompt();const r=await p.userChoice;if(r&&r.outcome==='accepted')closeD(false);else paintInstall()}catch(x){paintInstall()}}
 });
@@ -1205,7 +1213,7 @@ function openPacks(k){
  openD('packs',`<h3>📦 퀘스트 모음</h3><span class="opt" data-xpk>${PACKS.map(([id,t])=>`<button type="button" data-v="${id}" aria-pressed="${st.pk===id}">${t}</button>`).join('')}</span>
  <p class="lab">${lab}. 빼고 싶은 건 눌러서 끄세요.</p>
  <div class="list">${items.map((it,i)=>{const t=Array.isArray(it)?(it.length===3?`${it[0]} ${it[1]} · 🪙${it[2]}`:`${it[0]} · +${it[1]} XP`):it;return `<button type="button" class="row xpi" data-i="${i}" aria-pressed="${!st.off[i]}"><span class="chk">✓</span><span class="m"><span class="tt"><span>${esc(t)}</span></span></span></button>`}).join('')}</div>
- ${st.pk==='kid'?`<label class="lb">담당<span class="opt" data-xpw>${[['both','함께'],...MEMS.map(k=>[k,nm(k)+(isKid(k)?' 🧒':'')])].map(([k,t])=>`<button type="button" data-v="${esc(k)}" aria-pressed="${st.who===k}">${esc(t)}</button>`).join('')}</span></label>`:''}
+ ${st.pk==='kid'?`<div role="group" class="lb">담당<span class="opt" data-xpw>${[['both','함께'],...MEMS.map(k=>[k,nm(k)+(isKid(k)?' 🧒':'')])].map(([k,t])=>`<button type="button" data-v="${esc(k)}" aria-pressed="${st.who===k}">${esc(t)}</button>`).join('')}</span></div>`:''}
  <div class="acts"><button type="button" class="px" data-d="no">닫기</button><button class="px y" data-act="xpackAdd">${items.filter((_,i)=>!st.off[i]).length}개 넣기</button></div>`);
 }
 async function packAdd(){
@@ -1251,7 +1259,7 @@ const _renderLog=renderLog;renderLog=function(){_renderLog();paintXLog()};
 function openSticker(){
  if(!needMe())return;const others=MEMS.filter(m=>m!==S.me);if(!others.length){toast('먼저 가족을 초대해 주세요');return}
  const st={to:others[0],e:0};
- openD('sticker',`<h3>💌 칭찬 스티커</h3><form id="skF" class="form"><label class="lb">누구에게<span class="opt" id="skT"></span></label><label class="lb">스티커<span class="opt" id="skE"></span></label><label class="lb">한마디 (선택)<input id="skM" maxlength="30" placeholder="예: 설거지 고마워"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">보내기</button></div></form>`);
+ openD('sticker',`<h3>💌 칭찬 스티커</h3><form id="skF" class="form"><div role="group" class="lb">누구에게<span class="opt" id="skT"></span></div><div role="group" class="lb">스티커<span class="opt" id="skE"></span></div><label class="lb">한마디 (선택)<input id="skM" maxlength="30" placeholder="예: 설거지 고마워"></label><div class="acts"><button type="button" class="px" data-d="no">취소</button><button class="px y">보내기</button></div></form>`);
  const paint=()=>{$('#skT').innerHTML=others.map(k=>`<button type="button" data-v="${esc(k)}" aria-pressed="${st.to===k}">${esc(nm(k))}</button>`).join('');$('#skE').innerHTML=STK.map(([e,t],i)=>`<button type="button" data-v="${i}" aria-pressed="${st.e===i}">${e} ${t}</button>`).join('')};paint();
  $('#skT').onclick=e=>{const b=e.target.closest('button');if(b){st.to=b.dataset.v;paint()}};
  $('#skE').onclick=e=>{const b=e.target.closest('button');if(b){st.e=Number(b.dataset.v);paint()}};
@@ -1260,20 +1268,44 @@ function openSticker(){
 }
 
 /* ---------- 완료 사진 인증 (작게 줄여서 보드에만, 7일 뒤 자동 삭제) ---------- */
+let photoOk=false;
 function pickPhoto(cid){
- const i=document.createElement('input');i.type='file';i.accept='image/*';
- i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;let img;
-  try{img=await shrink(f)}catch(e){toast('사진을 읽지 못했어요');return}
-  if(!img){toast('사진이 너무 커서 줄이지 못했어요');return}
+ if(!photoOk&&ls.get('dul.photoOk')!=='1'){
+  openD('photook',`<h3>📷 인증 사진 올리기</h3><p>집안일 인증 사진을 올리려면 이 앱이 <b>카메라</b>나 <b>사진 보관함</b>을 열어야 해요. 폰이 접근을 물어보면 <b>허용</b>을 눌러 주세요.</p><p class="lab">사진은 작게 줄여 우리 가족 보드에만 올라가고, 7일 뒤 저절로 지워져요. 다른 사진에는 손대지 않아요. 허용 안 함을 누르면 사진 없이 그대로 쓸 수 있어요.</p><div class="acts"><button type="button" class="px" data-d="no">허용 안 함</button><button type="button" class="px y" id="phOk">허용</button></div>`);
+  $('#phOk').onclick=()=>{photoOk=true;ls.set('dul.photoOk','1');photoSrc(cid)};return}
+ photoSrc(cid)}
+function photoSrc(cid){
+ openD('photosrc',`<h3>📷 인증 사진 올리기</h3><p class="lab">사진을 찍거나 앨범에서 골라 주세요.</p><div class="acts" style="flex-wrap:wrap"><button type="button" class="px y" data-ph="cam">📸 사진 찍기</button><button type="button" class="px" data-ph="lib">🖼 앨범에서 고르기</button><button type="button" class="px" data-d="no">취소</button></div>`);
+ for(const b of document.querySelectorAll('#dlgB [data-ph]'))b.onclick=()=>{closeD();photoFile(cid,b.dataset.ph==='cam')}}
+function photoFile(cid,cam){
+ /* 아이폰은 화면에 붙지 않은 파일 칸의 선택 결과를 놓칠 수 있어서, 잠깐 화면에 붙여 두고 끝나면 떼요 */
+ const i=document.createElement('input');i.type='file';i.accept='image/*';if(cam)i.setAttribute('capture','environment');
+ i.style.cssText='position:fixed;left:-9999px;width:1px;height:1px;opacity:0';document.body.appendChild(i);
+ const done=()=>setTimeout(()=>i.remove(),0);i.addEventListener('cancel',done);
+ i.onchange=async()=>{const f=i.files&&i.files[0];done();if(!f)return;let img;
+  try{img=await shrink(f)}catch(e){toast(photoErr(f),7000);return}
+  if(!img){toast('사진이 너무 커서 줄이지 못했어요. 다른 사진으로 해 주세요');return}
   const c=S.clears.find(x=>x.id===cid);if(!c){toast('완료 기록을 찾지 못했어요');return}
   if(await W(()=>col('photos').doc(cid).set({img,by:S.me||c.by,at:Date.now(),title:c.title||'',questId:c.questId||''}))){toast('📷 인증 사진을 올렸어요. 7일 뒤 저절로 지워져요');log(`인증 사진 · ${c.title||''}`)}};
  i.click();
 }
+function photoErr(f){
+ const t=(f.type||'').toLowerCase(),n=(f.name||'').toLowerCase(),mb=(f.size/1048576).toFixed(1);
+ if(/heic|heif/.test(t)||/\.(heic|heif)$/.test(n))return `이 사진 형식(HEIC)은 읽지 못했어요. 아이폰 설정 → 카메라 → 포맷에서 '높은 호환성'으로 바꾸거나, 앨범에서 다시 골라 주세요. (${mb}MB)`;
+ return `사진을 읽지 못했어요. 다른 사진으로 해 보거나 카메라 해상도를 낮춰 주세요. (${t||'형식 모름'} · ${mb}MB)`}
 function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=e=>{URL.revokeObjectURL(u);rej(e)};im.src=u})}
+function readURL(f){return new Promise((res,rej)=>{const d=new FileReader();d.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=d.result};d.onerror=rej;d.readAsDataURL(f)})}
+/* 사진을 여러 방법으로 읽어요. 아주 큰 사진은 읽으면서 바로 줄여요 */
+async function decodeImg(f){
+ try{const im=await loadImg(f);if(im.naturalWidth||im.width)return im}catch(e){}
+ if(window.createImageBitmap){
+  try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+  try{return await createImageBitmap(f,{resizeWidth:720,resizeQuality:'medium',imageOrientation:'from-image'})}catch(e){}}
+ return await readURL(f)}
 async function shrink(f){
- const im=await loadImg(f);
+ const im=await decodeImg(f),iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)throw new Error('empty');
  for(const[sz,q]of [[360,.6],[320,.5],[280,.45],[240,.4],[200,.35]]){
-  const r=Math.min(1,sz/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*r)),h=Math.max(1,Math.round(im.height*r));
+  const r=Math.min(1,sz/Math.max(iw,ih)),w=Math.max(1,Math.round(iw*r)),h=Math.max(1,Math.round(ih*r));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
   const u=cv.toDataURL('image/jpeg',q);if(u.length<15000&&IMG_OK(u))return u}
  return null;
@@ -1299,6 +1331,7 @@ function pushKind(){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(/Macintosh/.test(navigator.userAgent||'')&&(navigator.maxTouchPoints||0)>1);
  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return ios&&!standalone()?'ios-home':ios?'ios-old':'no';
  return 'ok'}
+const PEMO=['🎁','🎀','🛍','🛒','📦','🏷','💳','💰','🪙','💎','🥇','🎖','🎟','🎫','🎉','🎊','✨','🌟','💫','🔥','⚡','📌','📍','✅','✔','☑','🆕','🆓','💯'];
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 async function pushNow(){
  if(!B)return null;const reg=await swReg();if(!reg||!reg.pushManager)return null;
@@ -1307,6 +1340,7 @@ async function pushNow(){
 async function paintPush(){
  const el=$('#pushBox');if(!el)return;const k=pushKind();let h,warn='';
  if(DEMO)h='<p class="lab">예시 화면에서는 알림을 켤 수 없어요.</p>';
+ else if(instKind()==='inapp')h='<p class="lab">카카오톡 같은 앱 안의 화면에서는 폰 알림을 받을 수 없어요. 아이폰은 <b>사파리</b>로 열어 <b>홈 화면에 추가</b>한 뒤, 홈 화면 아이콘으로 열어서 여기서 알림을 켜 주세요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px">'+(KAKAO?EXT_BTN:'')+'<button class="px" data-inst>📲 홈 화면에 추가 방법</button></div>';
  else if(k==='ios-home')h='<p class="lab">아이폰은 <b>홈 화면에 추가한 앱</b>에서만 알림을 받을 수 있어요(iOS 16.4 이상). 먼저 📲 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어서 여기서 알림을 켜 주세요.</p><div class="acts" style="justify-content:flex-start;margin-top:4px"><button class="px" data-inst>📲 홈 화면에 추가 방법</button></div>';
  else if(k==='ios-old')h='<p class="lab">이 아이폰은 알림을 받을 수 없어요. 설정 → 일반 → 소프트웨어 업데이트에서 iOS 16.4 이상으로 올려 주세요.</p>';
  else if(k==='no')h='<p class="lab">이 브라우저는 알림을 받을 수 없어요. 안드로이드는 크롬에서 열어 주세요.</p>';
